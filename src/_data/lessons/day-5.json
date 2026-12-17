@@ -1,0 +1,175 @@
+{
+  "day": 5,
+  "kind": "insertion",
+  "category": "SORT",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", InsertionSort(new[] { 5, 2, 4, 1, 3 })));\n\nstatic int[] InsertionSort(int[] a)\n{\n    for (int i = 1; i < a.Length; i++)\n    {\n        int key = a[i], j = i - 1;\n        while (j >= 0 && a[j] > key)\n        {\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = key;\n    }\n    return a;\n}",
+  "solution": "static int[] DescendingInsertion(int[] a)\n{\n    for (int i = 1; i < a.Length; i++)\n    {\n        int key = a[i], j = i - 1;\n        while (j >= 0 && a[j] < key) { a[j + 1] = a[j]; j--; }\n        a[j + 1] = key;\n    }\n    return a;\n}",
+  "expected": "1, 2, 3, 4, 5",
+  "presets": [
+    {
+      "ko": "기본 · key 삽입",
+      "en": "Default · insert key",
+      "input": [
+        5,
+        2,
+        4,
+        1,
+        3
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "거의 정렬됨",
+      "en": "Nearly sorted",
+      "input": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "역순",
+      "en": "Reverse order",
+      "input": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복값",
+      "en": "Duplicates",
+      "input": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "손안의 카드를 정리하는 삽입 정렬",
+    "summary": "정렬된 앞부분에 새 값을 들어갈 자리까지 밀어 넣습니다.",
+    "concepts": [
+      "카드를 한 장씩 받으며 정리하듯, a[i]를 key로 저장하고 앞의 정렬 구간에서 key보다 큰 값을 오른쪽으로 옮깁니다. 빈 자리에 key를 놓으면 접두 구간이 한 칸 커집니다.",
+      "배열을 옮기는 동안 key가 원래 자리에 남아 있지 않을 수 있어 별도 변수에 보관합니다. 거의 정렬된 데이터에서는 이동이 적지만 역순 데이터에서는 각 원소가 긴 거리를 움직입니다."
+    ],
+    "invariant": "[0, i)는 정렬되어 있고 내부 반복이 끝나면 key를 포함한 [0, i+1)이 정렬됩니다.",
+    "complexity": "최악·평균 O(n²), 최선 O(n). 추가 공간 O(1). > 비교를 사용하면 안정 정렬입니다.",
+    "pitfall": "j >= 0을 먼저 검사해야 a[-1] 접근을 피합니다. 시각화 중 중복값처럼 보이는 칸은 이동 중 상태이며 key는 별도로 보관됩니다.",
+    "labGuide": "key와 j를 보면서 큰 값들이 어디로 이동하는지 따라가세요. 이미 정렬된 입력과 역순 입력의 단계 수를 비교하세요.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "[2,5,4]에서 key=4를 넣으면?",
+        "options": [
+          "[2,4,5]",
+          "[4,2,5]",
+          "[5,4,2]"
+        ],
+        "answer": 0,
+        "explanation": "5만 오른쪽으로 이동하고 4는 인덱스 1에 들어갑니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "이미 정렬된 입력에서 내부 while의 이동 횟수는?",
+        "options": [
+          "0",
+          "n²",
+          "n!"
+        ],
+        "answer": 0,
+        "explanation": "각 key보다 큰 앞 원소가 없으므로 이동하지 않습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "최악·평균 O(n²), 최선 O(n). 추가 공간 O(1). > 비교를 사용하면 안정 정렬입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 최악·평균 O(n²), 최선 O(n). 추가 공간 O(1). > 비교를 사용하면 안정 정렬입니다."
+      }
+    ],
+    "challenge": {
+      "title": "내림차순 삽입 정렬",
+      "prompt": "[1,4,2]를 [4,2,1]로 정렬하세요. 같은 값의 상대 순서는 유지합니다.",
+      "hint": "오른쪽으로 미는 조건을 a[j] < key로 바꿉니다.",
+      "explanation": "비교 방향만 바뀌며 시간·공간 복잡도는 동일합니다."
+    },
+    "technical": {
+      "question": "왜 작은 구간 정렬에 자주 쓰일까?",
+      "answer": "추가 버퍼가 없고 구현·분기 비용이 작으며, 작은 n에서는 이차 비용도 제한적입니다. 다만 실무의 임계값은 측정해서 정해야 합니다."
+    },
+    "reflection": "정렬 도중 key를 별도 변수에 저장하지 않으면 어떤 값이 사라지는지 설명해 보세요."
+  },
+  "en": {
+    "title": "Insertion sort: arrange a hand of cards",
+    "summary": "Insert each new value into an already-sorted prefix.",
+    "concepts": [
+      "Like arranging cards as you receive them, save a[i] as key and shift larger prefix values right. Put key into the gap to extend the sorted prefix by one.",
+      "Keep key in a separate variable because shifts can overwrite its original cell. Nearly sorted input needs few shifts; reverse input makes elements travel farther."
+    ],
+    "invariant": "[0, i) is sorted; after insertion, [0, i+1) including key is sorted.",
+    "complexity": "Worst/average O(n²), best O(n). Auxiliary space O(1); stable with a strict > comparison.",
+    "pitfall": "Check j >= 0 before reading a[j]. Temporary duplicate-looking cells in the trace are shifts; key is stored separately.",
+    "labGuide": "Follow key and j as larger values shift. Compare the step counts for sorted and reverse inputs.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What happens when inserting key=4 in [2,5,4]?",
+        "options": [
+          "[2,4,5]",
+          "[4,2,5]",
+          "[5,4,2]"
+        ],
+        "answer": 0,
+        "explanation": "Only 5 shifts right; 4 is inserted at index 1."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "How many shifts occur for already-sorted input?",
+        "options": [
+          "0",
+          "n²",
+          "n!"
+        ],
+        "answer": 0,
+        "explanation": "No preceding element is greater than its key."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Worst/average O(n²), best O(n). Auxiliary space O(1); stable with a strict > comparison.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Worst/average O(n²), best O(n). Auxiliary space O(1); stable with a strict > comparison."
+      }
+    ],
+    "challenge": {
+      "title": "Descending insertion sort",
+      "prompt": "Sort [1,4,2] into [4,2,1], preserving the relative order of equal keys.",
+      "hint": "Shift while a[j] < key.",
+      "explanation": "Only comparison direction changes; time and space bounds are unchanged."
+    },
+    "technical": {
+      "question": "Why is insertion sort used for small ranges?",
+      "answer": "It needs no buffer and has low setup overhead; for small n, quadratic work is limited. Practical thresholds still require measurement."
+    },
+    "reflection": "Explain which value could be lost if key were not saved separately."
+  }
+}
