@@ -1,0 +1,168 @@
+{
+  "day": 14,
+  "kind": "merge",
+  "category": "DIVIDE & CONQUER",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", MergeSort(new[] { 8, 3, 6, 2, 7, 1 })));\n\nstatic int[] MergeSort(int[] a)\n{\n    int[] buffer = new int[a.Length];\n    Sort(0, a.Length);\n    return a;\n    void Sort(int lo, int hi)\n    {\n        if (hi - lo < 2) return;\n        int mid = lo + (hi - lo) / 2;\n        Sort(lo, mid); Sort(mid, hi);\n        int l = lo, r = mid, k = lo;\n        while (l < mid && r < hi)\n            buffer[k++] = a[l] <= a[r] ? a[l++] : a[r++];\n        while (l < mid) buffer[k++] = a[l++];\n        while (r < hi) buffer[k++] = a[r++];\n        Array.Copy(buffer, lo, a, lo, hi - lo);\n    }\n}",
+  "solution": "static int[] MergeTwo(int[] a, int[] b)\n{\n    int i = 0, j = 0, k = 0;\n    var result = new int[a.Length + b.Length];\n    while (i < a.Length && j < b.Length)\n        result[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n    while (i < a.Length) result[k++] = a[i++];\n    while (j < b.Length) result[k++] = b[j++];\n    return result;\n}",
+  "expected": "1, 2, 3, 6, 7, 8",
+  "presets": [
+    {
+      "ko": "기본 · 분할과 병합",
+      "en": "Default · split and merge",
+      "input": [
+        8,
+        3,
+        6,
+        2,
+        7,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복과 음수",
+      "en": "Duplicates and negatives",
+      "input": [
+        3,
+        -1,
+        3,
+        0
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "홀수 길이",
+      "en": "Odd length",
+      "input": [
+        5,
+        2,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 배열",
+      "en": "Empty array",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "나누고 합치는 병합 정렬",
+    "summary": "작은 정렬 구간 둘을 하나의 정렬 구간으로 합칩니다.",
+    "concepts": [
+      "배열을 절반으로 나누고 각 절반을 정렬한 뒤 병합합니다. 길이가 0 또는 1인 구간은 이미 정렬되어 있다는 기저 조건으로 재귀를 끝냅니다.",
+      "병합은 각 구간의 첫 미사용 값을 비교해 작은 쪽부터 버퍼에 넣습니다. 어느 쪽이 먼저 소진되면 다른 쪽의 남은 값은 그대로 이어 붙입니다. [lo,hi)로 범위를 통일하면 길이는 hi-lo입니다."
+    ],
+    "invariant": "병합 버퍼에 기록한 접두 구간은 지금까지 선택한 가장 작은 값들이 정렬된 상태입니다.",
+    "complexity": "모든 경우 시간 O(n log n), 버퍼 O(n), 재귀 깊이 O(log n). 동률에 왼쪽을 먼저 고르면 안정 정렬입니다.",
+    "pitfall": "두 절반이 정렬되어야 병합이 올바릅니다. 원본 위에 바로 덮어쓰면 아직 읽지 않은 값이 사라질 수 있어 버퍼를 씁니다.",
+    "labGuide": "분할 단계와 병합 단계를 따로 보세요. buffer가 만들어지는 순서와 원본 구간으로 복사되는 시점을 비교합니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "[1,4]와 [2,3]을 병합하면 첫 두 값은?",
+        "options": [
+          "1,4",
+          "1,2",
+          "2,3"
+        ],
+        "answer": 1,
+        "explanation": "1을 선택한 뒤 4와 2를 비교해 2를 선택합니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "안정성을 위해 동률에는 어느 쪽을 먼저 고르나요?",
+        "options": [
+          "왼쪽 / Left",
+          "오른쪽 / Right",
+          "무작위 / Random"
+        ],
+        "answer": 0,
+        "explanation": "원래 앞에 있던 왼쪽 구간의 항목을 먼저 배치합니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "모든 경우 시간 O(n log n), 버퍼 O(n), 재귀 깊이 O(log n). 동률에 왼쪽을 먼저 고르면 안정 정렬입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 모든 경우 시간 O(n log n), 버퍼 O(n), 재귀 깊이 O(log n). 동률에 왼쪽을 먼저 고르면 안정 정렬입니다."
+      }
+    ],
+    "challenge": {
+      "title": "정렬된 두 배열 병합",
+      "prompt": "[1,4]와 [2,3,5]를 새 배열 [1,2,3,4,5]로 병합하세요. 원본은 수정하지 않습니다.",
+      "hint": "각 배열에 별도 포인터를 둡니다.",
+      "explanation": "시간 O(n+m), 결과 공간 O(n+m). 빈 배열도 처리합니다."
+    },
+    "technical": {
+      "question": "분할 정복의 O(n log n)은 어디서 나올까?",
+      "answer": "절반 분할의 깊이가 O(log n)이고 같은 깊이의 모든 병합 작업량을 합하면 O(n)입니다. 둘을 곱한 것이 전체 시간입니다."
+    },
+    "reflection": "병합은 선형인데 전체 정렬은 왜 선형이 아닌지 설명하세요."
+  },
+  "en": {
+    "title": "Merge sort: split, sort, merge",
+    "summary": "Merge two smaller sorted runs into one sorted range.",
+    "concepts": [
+      "Split the array in half, sort each half, then merge. A range of length zero or one is already sorted and ends the recursion.",
+      "Merge compares the first unused value in each run and writes the smaller to a buffer. Once one run is exhausted, append the other remainder. With [lo,hi), range length is hi-lo."
+    ],
+    "invariant": "The written buffer prefix contains the smallest values selected so far, in order.",
+    "complexity": "Time O(n log n) in all cases, O(n) buffer and O(log n) recursion depth. Stable when ties choose the left run.",
+    "pitfall": "Merge requires both halves to be sorted. Writing directly over unread source values can lose data, so use a buffer.",
+    "labGuide": "Distinguish splitting from merging. Compare buffer construction with copying back into the source range.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What are the first two values merging [1,4] and [2,3]?",
+        "options": [
+          "1,4",
+          "1,2",
+          "2,3"
+        ],
+        "answer": 1,
+        "explanation": "After taking 1, compare 4 with 2 and take 2."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Which side should win ties for stability?",
+        "options": [
+          "왼쪽 / Left",
+          "오른쪽 / Right",
+          "무작위 / Random"
+        ],
+        "answer": 0,
+        "explanation": "Items in the earlier left run must remain first."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n log n) in all cases, O(n) buffer and O(log n) recursion depth. Stable when ties choose the left run.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n log n) in all cases, O(n) buffer and O(log n) recursion depth. Stable when ties choose the left run."
+      }
+    ],
+    "challenge": {
+      "title": "Merge two sorted arrays",
+      "prompt": "Merge [1,4] and [2,3,5] into a new [1,2,3,4,5] array without modifying sources.",
+      "hint": "Use one pointer per source array.",
+      "explanation": "Time O(n+m), output space O(n+m). Handles empty sources."
+    },
+    "technical": {
+      "question": "Where does O(n log n) come from?",
+      "answer": "Halving gives O(log n) levels, and merges at any one level total O(n) work. Multiply them for the total."
+    },
+    "reflection": "Explain why a linear merge does not make the whole sort linear."
+  }
+}
