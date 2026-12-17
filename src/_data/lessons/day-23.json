@@ -1,0 +1,163 @@
+{
+  "day": 23,
+  "kind": "subsets",
+  "category": "BACKTRACKING",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Subsets(new[] { 1, 2, 3 }).Count);\n\nstatic List<int[]> Subsets(int[] a)\n{\n    if (a.Distinct().Count() != a.Length) throw new ArgumentException(\"Distinct input required\");\n    var result = new List<int[]>(); var path = new List<int>();\n    Search(0);\n    return result;\n    void Search(int i)\n    {\n        if (i == a.Length) { result.Add(path.ToArray()); return; }\n        Search(i + 1);\n        path.Add(a[i]);\n        Search(i + 1);\n        path.RemoveAt(path.Count - 1);\n    }\n}",
+  "solution": "static List<int[]> Combinations(int[] a, int k)\n{\n    if (k < 0 || k > a.Length || a.Distinct().Count() != a.Length) throw new ArgumentException();\n    var result = new List<int[]>(); var path = new List<int>();\n    Search(0); return result;\n    void Search(int i)\n    {\n        if (path.Count == k) { result.Add(path.ToArray()); return; }\n        if (i == a.Length || path.Count + a.Length - i < k) return;\n        Search(i + 1);\n        path.Add(a[i]); Search(i + 1); path.RemoveAt(path.Count - 1);\n    }\n}",
+  "expected": "8",
+  "presets": [
+    {
+      "ko": "기본 · 원소 3개",
+      "en": "Default · three elements",
+      "input": [
+        1,
+        2,
+        3
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "원소 2개",
+      "en": "Two elements",
+      "input": [
+        1,
+        2
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "음수와 0",
+      "en": "Negative and zero",
+      "input": [
+        -1,
+        0,
+        2
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 입력 · 빈 부분집합 하나",
+      "en": "Empty input · one empty subset",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "선택을 되돌리며 탐색하는 백트래킹",
+    "summary": "각 원소를 넣거나 빼며 모든 부분집합을 생성합니다.",
+    "concepts": [
+      "n개 원소에는 각각 선택·미선택 두 가지 결정이 있어 부분집합은 2ⁿ개입니다. 인덱스 i에서 다음 원소를 넣지 않는 분기와 넣는 분기를 재귀 호출합니다. i==n이면 하나의 결정을 완성합니다.",
+      "path에 선택을 추가하고 하위 탐색을 마치면 마지막 선택을 제거합니다. 이 되돌리기가 다음 분기에 영향을 남기지 않는 핵심입니다. 결과에는 path 자체가 아니라 복사본을 저장합니다. 입력 원소는 서로 다르다고 가정합니다."
+    ],
+    "invariant": "호출 Search(i)의 path는 앞의 i개 원소에 대한 현재 선택만 담습니다.",
+    "complexity": "출력을 복사하는 시간 O(n·2ⁿ), 출력 공간 O(n·2ⁿ), 출력 제외 추가 공간 O(n). 서로 다른 원소를 가정합니다.",
+    "pitfall": "path를 그대로 결과에 넣으면 모든 결과가 같은 가변 리스트를 가리킬 수 있습니다. ToArray로 각 시점의 값을 복사하세요.",
+    "labGuide": "depth·path·완성된 subset을 비교하세요. 실습은 제외 분기를 먼저 방문하므로 빈 부분집합이 가장 먼저 나옵니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "서로 다른 원소가 3개면 부분집합 수는?",
+        "options": [
+          "3",
+          "6",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "각 원소의 선택/미선택을 곱하면 2×2×2=8입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "빈 입력의 부분집합 수는?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 1,
+        "explanation": "빈 부분집합 하나가 있습니다. 2⁰=1입니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "출력을 복사하는 시간 O(n·2ⁿ), 출력 공간 O(n·2ⁿ), 출력 제외 추가 공간 O(n). 서로 다른 원소를 가정합니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 출력을 복사하는 시간 O(n·2ⁿ), 출력 공간 O(n·2ⁿ), 출력 제외 추가 공간 O(n). 서로 다른 원소를 가정합니다."
+      }
+    ],
+    "challenge": {
+      "title": "크기가 k인 조합",
+      "prompt": "서로 다른 원소에서 정확히 k개를 고르는 조합을 생성하세요. [1,2,3], k=2 → 3개. k=0 → 빈 조합 하나.",
+      "hint": "남은 원소를 모두 골라도 k에 못 미치면 분기를 종료합니다.",
+      "explanation": "가지치기로 불필요한 분기를 줄이지만 출력 자체의 크기보다 적은 시간에 모든 답을 만들 수는 없습니다."
+    },
+    "technical": {
+      "question": "백트래킹과 DP는 무엇이 다를까?",
+      "answer": "백트래킹은 선택 경로를 열거하고 조건으로 가지를 줄입니다. DP는 반복되는 상태의 답을 재사용합니다. 모든 답 출력이 필요하면 출력 크기의 지수 비용을 DP만으로 없앨 수 없습니다."
+    },
+    "reflection": "23일간 배운 기법 중 이 문제를 더 빨리 푸는 것과 덜 저장하는 것이 어떻게 다른지 설명해 보세요."
+  },
+  "en": {
+    "title": "Backtracking: explore, then undo a choice",
+    "summary": "Generate subsets by including or excluding each element.",
+    "concepts": [
+      "Each of n elements has two decisions: include or exclude, giving 2ⁿ subsets. At index i, recurse without and with the element. At i==n, one full decision sequence is complete.",
+      "Add a choice to path, explore, then remove it before the next branch. This undo step isolates branches. Store a copy of path, not the mutable path itself. Assume distinct input elements."
+    ],
+    "invariant": "At Search(i), path contains exactly the choices made for the first i elements.",
+    "complexity": "Time O(n·2ⁿ) including output copying, output space O(n·2ⁿ), auxiliary space O(n) excluding output. Assumes distinct elements.",
+    "pitfall": "Storing path directly can make every result reference one mutable list. Use ToArray to snapshot each completed choice.",
+    "labGuide": "Compare depth, path and completed subset. The lab explores exclusion first, so the empty subset appears first.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "How many subsets for 3 distinct elements?",
+        "options": [
+          "3",
+          "6",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "Each binary choice gives 2×2×2=8."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "How many subsets does empty input have?",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 1,
+        "explanation": "There is one empty subset: 2⁰=1."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n·2ⁿ) including output copying, output space O(n·2ⁿ), auxiliary space O(n) excluding output. Assumes distinct elements.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n·2ⁿ) including output copying, output space O(n·2ⁿ), auxiliary space O(n) excluding output. Assumes distinct elements."
+      }
+    ],
+    "challenge": {
+      "title": "Subsets of size k",
+      "prompt": "Generate combinations of exactly k distinct input elements. [1,2,3], k=2 → 3 results; k=0 → one empty combination.",
+      "hint": "Prune when even taking every remaining element cannot reach k.",
+      "explanation": "Pruning avoids useless branches, but generating every answer still requires time proportional to output size."
+    },
+    "technical": {
+      "question": "How do backtracking and DP differ?",
+      "answer": "Backtracking enumerates decision paths and prunes branches. DP reuses answers to repeated states. If every answer must be output, DP cannot erase the exponential output-size cost."
+    },
+    "reflection": "Use the course’s ideas to distinguish reducing computation from reducing stored output."
+  }
+}

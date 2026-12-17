@@ -121,3 +121,8 @@ npm run build    # _site/ 정적 빌드
 - `/algorithms/`, `/en/algorithms/`: 학습 목록. 기존 책장 메뉴를 대체하며 `/bookshelf/`에는 이동 안내를 유지합니다. 기존 books.js 데이터는 보존합니다.
 - `day-1/`: 배열·선형 탐색·시간 복잡도. 공유 템플릿 `algorithm-lesson.njk`, 전용 CSS/JS `algorithms.*`. 외부 라이브러리 없이 동작합니다.
 - 시각화는 C# 예제의 동작 모델입니다. 실제 C# 실행기나 서버 채점 기능은 없습니다. 퀴즈 결과는 현재 페이지에서만 유지됩니다.
+
+- 2~23일차: `src/_data/lessons/day-N.json`이 한·영 원고, C# 예제·과제 풀이, 퀴즈와 실습 입력을 보관합니다. `algorithmCourse.js`가 게시판을 자동 구성합니다.
+- 각 일차 경로는 `src/{ko,en}/algorithms/day-N/index.njk`로 독립 생성되며 공용 템플릿은 `algorithm-course-lesson.njk`입니다.
+- `algorithm-traces.js`는 DOM 없는 순수 실행 모델, `algorithm-course.js`는 단계·자동 재생·구조도·퀴즈 UI입니다. 실행 프레임은 서로 독립된 복사본이어야 합니다.
+- 검증: `node --test tests/algorithm-traces.test.js`, `npm run build`. C# 예제는 .NET 10으로 실행 검증했습니다. 새 예제도 실제 컴파일·출력과 경계 조건을 확인합니다.

@@ -99,5 +99,7 @@ export function trace(kind, input, parameter = 0) {
   } else if(kind==='subsets') {
     const path=[],result=[];function search(i){emit(a,i<a.length?[i]:[],'다음 원소를 선택하거나 제외하는 분기.','Branch: include or exclude the next element.',{depth:i,path});if(i===a.length){result.push([...path]);emit(a,[],'완성된 부분집합을 복사해 저장합니다.','Copy and save the completed subset.',{subset:[...path],count:result.length});return;}search(i+1);path.push(a[i]);search(i+1);path.pop();}search(0);emit(a,[],'모든 부분집합을 생성했습니다.','Generated every subset.',{result});
   } else throw new Error(`Unknown trace kind: ${kind}`);
+  const graphEdges = frames.find(frame => frame.state.edges)?.state.edges;
+  if (graphEdges) for (const frame of frames) frame.state.edges = structuredClone(graphEdges);
   return frames;
 }
