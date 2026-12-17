@@ -1,0 +1,165 @@
+{
+  "day": 18,
+  "kind": "heap",
+  "category": "DATA STRUCTURES",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", HeapOrder(new[] { 7, 2, 6, 1, 5 })));\n\nstatic int[] HeapOrder(int[] a)\n{\n    var pq = new PriorityQueue<int, int>();\n    foreach (int value in a) pq.Enqueue(value, value);\n    var result = new List<int>();\n    while (pq.TryDequeue(out int value, out _)) result.Add(value);\n    return result.ToArray();\n}",
+  "solution": "static int[] SmallestK(int[] a, int k)\n{\n    if (k < 0 || k > a.Length) throw new ArgumentOutOfRangeException();\n    var pq = new PriorityQueue<int, int>();\n    foreach (int value in a) pq.Enqueue(value, value);\n    var result = new int[k];\n    for (int i = 0; i < k; i++) result[i] = pq.Dequeue();\n    return result;\n}",
+  "expected": "1, 2, 5, 6, 7",
+  "presets": [
+    {
+      "ko": "기본 · 최소 힙",
+      "en": "Default · min-heap",
+      "input": [
+        7,
+        2,
+        6,
+        1,
+        5
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복 우선순위",
+      "en": "Equal priorities",
+      "input": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "음수값",
+      "en": "Negative values",
+      "input": [
+        -1,
+        -4,
+        2
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 힙",
+      "en": "Empty heap",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "최솟값을 빠르게 꺼내는 힙",
+    "summary": "완전 이진 트리와 부모·자식의 순서 조건을 연결합니다.",
+    "concepts": [
+      "최소 힙은 각 부모가 자식보다 작거나 같은 완전 이진 트리입니다. 배열 인덱스 i의 자식은 2i+1, 2i+2이고 부모는 (i-1)/2입니다. 루트가 최소라는 것은 보장하지만 전체 배열이 정렬되어 있지는 않습니다.",
+      "삽입은 끝에 넣고 부모와 비교하며 올립니다. 삭제는 루트를 꺼낸 뒤 마지막 값을 루트로 보내고 작은 자식 쪽으로 내립니다. 실습은 이진 힙을 직접 추적하고 C# 예제는 표준 PriorityQueue를 사용합니다."
+    ],
+    "invariant": "삽입·삭제를 마친 시점에는 모든 부모 ≤ 자식 조건이 다시 성립합니다.",
+    "complexity": "삽입·최솟값 삭제 O(log n), 최솟값 확인 O(1). 반복 삽입 후 전체 추출 O(n log n), 저장 공간 O(n).",
+    "pitfall": "우선순위가 같은 원소의 삽입 순서를 PriorityQueue가 보존한다고 가정하지 마세요. 안정성이 필요하면 순번을 함께 우선순위로 저장합니다.",
+    "labGuide": "위 트리는 배열을 완전 이진 트리로 읽은 것입니다. extracted 목록이 정렬되는 동안 힙 배열 전체가 정렬되어야 하는지 확인하세요.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "0부터 시작하는 이진 힙에서 인덱스 2의 자식은?",
+        "options": [
+          "3,4",
+          "5,6",
+          "4,5"
+        ],
+        "answer": 1,
+        "explanation": "2i+1=5, 2i+2=6입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "최소 힙 배열은 항상 전체가 오름차순일까?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 1,
+        "explanation": "부모·자식 관계만 보장하며 형제 사이의 정렬은 필요하지 않습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "삽입·최솟값 삭제 O(log n), 최솟값 확인 O(1). 반복 삽입 후 전체 추출 O(n log n), 저장 공간 O(n).",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 삽입·최솟값 삭제 O(log n), 최솟값 확인 O(1). 반복 삽입 후 전체 추출 O(n log n), 저장 공간 O(n)."
+      }
+    ],
+    "challenge": {
+      "title": "작은 값 k개 추출",
+      "prompt": "PriorityQueue로 작은 값 k개를 오름차순 반환하세요. [4,1,3,2], k=2 → [1,2]. 0≤k≤n.",
+      "hint": "전체를 넣은 뒤 k번만 꺼냅니다.",
+      "explanation": "이 간단한 구현은 O(n log n + k log n) 시간과 O(n) 저장 공간입니다."
+    },
+    "technical": {
+      "question": "C# PriorityQueue도 이진 힙일까?",
+      "answer": "공개 API는 최소 우선순위 추출을 제공하며 현재 .NET 구현은 배열 기반 4진 최소 힙입니다. 교육용 이진 힙과 내부 분기 수는 달라도 우선순위 큐의 계약은 같습니다."
+    },
+    "reflection": "힙을 정렬된 배열로 오해하면 어떤 조회를 잘못 구현할지 설명하세요."
+  },
+  "en": {
+    "title": "Heaps: extract the minimum efficiently",
+    "summary": "Connect a complete binary tree with parent-child ordering.",
+    "concepts": [
+      "A min-heap is a complete binary tree where each parent is no larger than its children. Children of i are 2i+1 and 2i+2; its parent is (i-1)/2. The root is minimum, but the array is not fully sorted.",
+      "Insert at the end and sift upward. To remove the root, move the last value to the root and sift toward the smaller child. The lab traces a binary heap; C# uses the standard PriorityQueue."
+    ],
+    "invariant": "After each insertion or removal, every parent is no greater than its children.",
+    "complexity": "Insert/remove-min O(log n), peek-min O(1). Repeated insertion and full extraction O(n log n), storage O(n).",
+    "pitfall": "Do not assume PriorityQueue preserves insertion order for equal priorities. Include a sequence number in the priority if stability is needed.",
+    "labGuide": "The tree interprets the heap array as a complete binary tree. Watch extracted become sorted without requiring the whole heap array to be sorted.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "In a zero-indexed binary heap, what are the child indexes of 2?",
+        "options": [
+          "3,4",
+          "5,6",
+          "4,5"
+        ],
+        "answer": 1,
+        "explanation": "2i+1=5 and 2i+2=6."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Is a min-heap array always fully ascending?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 1,
+        "explanation": "Only parent-child order is guaranteed; siblings need not be sorted."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Insert/remove-min O(log n), peek-min O(1). Repeated insertion and full extraction O(n log n), storage O(n).",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Insert/remove-min O(log n), peek-min O(1). Repeated insertion and full extraction O(n log n), storage O(n)."
+      }
+    ],
+    "challenge": {
+      "title": "Extract the smallest k values",
+      "prompt": "Return the smallest k values in ascending order using PriorityQueue. [4,1,3,2], k=2 → [1,2], with 0≤k≤n.",
+      "hint": "Enqueue everything, then dequeue exactly k times.",
+      "explanation": "This simple version uses O(n log n + k log n) time and O(n) storage."
+    },
+    "technical": {
+      "question": "Is C# PriorityQueue also a binary heap?",
+      "answer": "The public API removes the lowest priority; current .NET uses an array-backed quaternary min-heap. Its branching factor differs from the teaching binary heap, but the priority-queue contract agrees."
+    },
+    "reflection": "Explain which lookups would break if you treated a heap as a sorted array."
+  }
+}
