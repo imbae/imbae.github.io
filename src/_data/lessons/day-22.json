@@ -1,0 +1,165 @@
+{
+  "day": 22,
+  "kind": "knapsack",
+  "category": "DYNAMIC PROGRAMMING",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Knapsack(new[] { 2, 3, 4 }, new[] { 5, 7, 9 }, 5));\n\nstatic long Knapsack(int[] weights, int[] values, int capacity)\n{\n    if (capacity < 0 || weights.Length != values.Length || weights.Any(w => w <= 0))\n        throw new ArgumentException();\n    var dp = new long[capacity + 1];\n    for (int i = 0; i < weights.Length; i++)\n        for (int c = capacity; c >= weights[i]; c--)\n            dp[c] = Math.Max(dp[c], checked(dp[c - weights[i]] + values[i]));\n    return dp[capacity];\n}",
+  "solution": "static bool SubsetSum(int[] a, int target)\n{\n    if (target < 0 || a.Any(x => x <= 0)) throw new ArgumentException();\n    var dp = new bool[target + 1]; dp[0] = true;\n    foreach (int x in a)\n        for (int c = target; c >= x; c--) dp[c] |= dp[c - x];\n    return dp[target];\n}",
+  "expected": "12",
+  "presets": [
+    {
+      "ko": "기본 · 용량 5",
+      "en": "Default · capacity 5",
+      "input": [
+        2,
+        3,
+        4
+      ],
+      "parameter": 5
+    },
+    {
+      "ko": "담을 수 없음 · 용량 1",
+      "en": "Nothing fits · capacity 1",
+      "input": [
+        2,
+        3,
+        4
+      ],
+      "parameter": 1
+    },
+    {
+      "ko": "용량 0",
+      "en": "Zero capacity",
+      "input": [
+        2,
+        3,
+        4
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "동일 무게의 별도 물건",
+      "en": "Distinct equal-weight items",
+      "input": [
+        2,
+        2
+      ],
+      "parameter": 4
+    }
+  ],
+  "ko": {
+    "title": "한 번만 담는 0/1 배낭 문제",
+    "summary": "용량을 상태로 두고 선택·미선택의 가치를 비교합니다.",
+    "concepts": [
+      "각 물건은 무게와 가치가 있고 한 번만 선택할 수 있습니다. 총 무게가 용량을 넘지 않는 선에서 최대 가치를 구합니다. dp[c]는 현재까지 본 물건으로 용량 c 이하에서 얻을 수 있는 최대 가치입니다.",
+      "무게 w, 가치 v인 물건에서 dp[c]=max(dp[c],dp[c-w]+v)를 계산합니다. 1차원 배열에서는 용량을 큰 쪽부터 갱신해야 dp[c-w]가 같은 물건을 사용하기 전 상태로 남습니다. 실습 가치는 2×무게+1입니다."
+    ],
+    "invariant": "물건 하나의 처리 후 dp는 그 물건까지 각각 최대 한 번 사용한 최적 가치입니다.",
+    "complexity": "시간 O(nC), 추가 공간 O(C). C는 정수 용량이며 의사다항 시간입니다. 무게는 양의 정수입니다.",
+    "pitfall": "용량을 오름차순으로 갱신하면 방금 갱신한 상태를 다시 읽어 같은 물건을 여러 번 담을 수 있습니다. 0/1과 무제한 배낭은 다릅니다.",
+    "labGuide": "item과 capacity를 보며 오른쪽에서 왼쪽으로 dp가 바뀌는지 확인하세요. 용량 0과 아무것도 담을 수 없는 사례도 비교합니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "무게 [2,3,4], 가치 [5,7,9], 용량 5의 답은?",
+        "options": [
+          "9",
+          "12",
+          "14"
+        ],
+        "answer": 1,
+        "explanation": "무게 2와 3을 선택하면 가치 5+7=12입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "0/1 배낭에서 용량 갱신 방향은?",
+        "options": [
+          "작은→큰 / Ascending",
+          "큰→작은 / Descending"
+        ],
+        "answer": 1,
+        "explanation": "이전 물건 집합의 상태를 유지하려면 역순으로 갱신합니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "시간 O(nC), 추가 공간 O(C). C는 정수 용량이며 의사다항 시간입니다. 무게는 양의 정수입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 시간 O(nC), 추가 공간 O(C). C는 정수 용량이며 의사다항 시간입니다. 무게는 양의 정수입니다."
+      }
+    ],
+    "challenge": {
+      "title": "부분집합 합 가능성",
+      "prompt": "양의 정수 배열에서 각 원소를 최대 한 번 써 target을 만들 수 있는지 반환하세요. [2,3,4], 5 → true, target 1 → false.",
+      "hint": "가치 대신 bool dp를 쓰고 dp[0]=true로 시작합니다.",
+      "explanation": "시간 O(n×target), 공간 O(target). 같은 원소 재사용을 막기 위해 역순 갱신합니다."
+    },
+    "technical": {
+      "question": "왜 O(nC)를 의사다항이라고 부를까?",
+      "answer": "입력 숫자 C를 이진수로 쓰는 길이는 O(log C)이지만 실행은 C 자체에 비례합니다. 큰 용량이면 원소 수가 적어도 테이블이 너무 커질 수 있습니다."
+    },
+    "reflection": "용량을 정방향으로 갱신했을 때 한 물건이 재사용되는 반례를 만들어 보세요."
+  },
+  "en": {
+    "title": "0/1 knapsack: take each item at most once",
+    "summary": "Use capacity as state and compare taking versus skipping an item.",
+    "concepts": [
+      "Each item has a weight and value and may be chosen once. Maximize value without exceeding capacity. dp[c] is the best value attainable within capacity c using items seen so far.",
+      "For weight w and value v, update dp[c]=max(dp[c],dp[c-w]+v). In one dimension, iterate capacities downward so dp[c-w] still belongs to the previous item set. Lab values are 2×weight+1."
+    ],
+    "invariant": "After processing an item, dp describes optimum values using each item so far at most once.",
+    "complexity": "Time O(nC), auxiliary space O(C). C is an integer capacity; this is pseudo-polynomial time. Weights are positive integers.",
+    "pitfall": "Ascending updates can reuse a just-updated state and take the same item repeatedly. 0/1 and unbounded knapsack are different problems.",
+    "labGuide": "Watch item and capacity as updates move right to left. Compare capacity zero and a case where nothing fits.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "For weights [2,3,4], values [5,7,9], capacity 5, what is the answer?",
+        "options": [
+          "9",
+          "12",
+          "14"
+        ],
+        "answer": 1,
+        "explanation": "Take weights 2 and 3 for value 5+7=12."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Which capacity iteration direction implements 0/1 knapsack?",
+        "options": [
+          "작은→큰 / Ascending",
+          "큰→작은 / Descending"
+        ],
+        "answer": 1,
+        "explanation": "Descending updates preserve states from the previous item set."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(nC), auxiliary space O(C). C is an integer capacity; this is pseudo-polynomial time. Weights are positive integers.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(nC), auxiliary space O(C). C is an integer capacity; this is pseudo-polynomial time. Weights are positive integers."
+      }
+    ],
+    "challenge": {
+      "title": "Subset-sum feasibility",
+      "prompt": "Return whether positive integers can form target using each element at most once. [2,3,4], 5 → true; target 1 → false.",
+      "hint": "Use a bool dp instead of value, starting with dp[0]=true.",
+      "explanation": "Time O(n×target), space O(target); descending updates prevent reuse."
+    },
+    "technical": {
+      "question": "Why is O(nC) pseudo-polynomial?",
+      "answer": "Encoding capacity takes O(log C) bits, while runtime depends on C itself. A large capacity can make the table impractical even with few items."
+    },
+    "reflection": "Construct a counterexample where ascending updates reuse one item."
+  }
+}
