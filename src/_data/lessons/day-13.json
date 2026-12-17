@@ -1,0 +1,152 @@
+{
+  "day": 13,
+  "kind": "recursion",
+  "category": "RECURSION",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Factorial(5));\n\nstatic long Factorial(int n)\n{\n    if (n < 0 || n > 20) throw new ArgumentOutOfRangeException(nameof(n));\n    if (n == 0) return 1;\n    return checked(n * Factorial(n - 1));\n}",
+  "solution": "static long IterativeFactorial(int n)\n{\n    if (n < 0 || n > 20) throw new ArgumentOutOfRangeException(nameof(n));\n    long result = 1;\n    for (int i = 2; i <= n; i++) result = checked(result * i);\n    return result;\n}",
+  "expected": "120",
+  "presets": [
+    {
+      "ko": "기본 · 5!",
+      "en": "Default · 5!",
+      "input": [
+        5
+      ],
+      "parameter": 5
+    },
+    {
+      "ko": "기저 조건 · 0!",
+      "en": "Base case · 0!",
+      "input": [
+        0
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "작은 호출 · 3!",
+      "en": "Small trace · 3!",
+      "input": [
+        3
+      ],
+      "parameter": 3
+    }
+  ],
+  "ko": {
+    "title": "작은 문제에 답을 맡기는 재귀",
+    "summary": "팩토리얼로 호출·기저 조건·반환을 분리합니다.",
+    "concepts": [
+      "n! = n × (n-1)!이라는 정의는 더 작은 같은 문제를 호출하는 코드로 옮길 수 있습니다. 단, 0!=1이라는 기저 조건이 있어야 호출이 멈춥니다.",
+      "호출할 때는 아직 곱셈이 끝나지 않습니다. F(0)이 1을 반환한 뒤 기다리던 호출들이 역순으로 곱하며 반환합니다. 재귀는 호출 단계와 복귀 단계를 따로 추적하면 이해하기 쉽습니다."
+    ],
+    "invariant": "각 호출은 더 작은 비음수 n으로 이동하며 반환값은 해당 n의 팩토리얼입니다.",
+    "complexity": "시간 O(n), 호출 스택 공간 O(n). long 결과를 위해 예제는 0 ≤ n ≤ 20만 허용합니다.",
+    "pitfall": "기저 조건이 있어도 입력이 그 조건을 향해 줄어들어야 합니다. 깊은 재귀는 StackOverflowException 위험이 있어 반복문도 고려하세요.",
+    "labGuide": "F(n) 호출이 쌓인 뒤 어떤 순서로 사라지는지 보세요. n=0에서는 곱셈 없이 1을 반환합니다. 실습은 작은 n만 사용합니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "0!의 값은?",
+        "options": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": 1,
+        "explanation": "곱셈의 항등원 1로 정의합니다. 재귀의 기저 조건입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "F(3)에서 곱셈을 완료하고 가장 먼저 반환하는 호출은?",
+        "options": [
+          "F(3)",
+          "F(2)",
+          "F(0)"
+        ],
+        "answer": 2,
+        "explanation": "F(0)이 먼저 반환해야 기다리는 호출들이 계산할 수 있습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "시간 O(n), 호출 스택 공간 O(n). long 결과를 위해 예제는 0 ≤ n ≤ 20만 허용합니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 시간 O(n), 호출 스택 공간 O(n). long 결과를 위해 예제는 0 ≤ n ≤ 20만 허용합니다."
+      }
+    ],
+    "challenge": {
+      "title": "반복 팩토리얼",
+      "prompt": "동일한 입력 범위에서 재귀 없이 팩토리얼을 계산하세요. 0 → 1, 5 → 120.",
+      "hint": "1부터 시작해 2~n을 차례로 곱합니다.",
+      "explanation": "시간 O(n), 추가 공간 O(1)로 호출 스택을 없앱니다."
+    },
+    "technical": {
+      "question": "C#은 꼬리 재귀 최적화를 보장할까?",
+      "answer": "언어 차원에서 모든 꼬리 재귀의 스택 제거를 보장하지 않습니다. 입력 깊이가 크다면 반복문이나 명시적 스택으로 메모리 사용을 관리하세요."
+    },
+    "reflection": "반복문과 재귀의 결과는 같아도 공간 복잡도가 다른 이유를 설명하세요."
+  },
+  "en": {
+    "title": "Recursion: delegate to a smaller problem",
+    "summary": "Separate calls, base cases and returns with factorial.",
+    "concepts": [
+      "The identity n! = n × (n-1)! translates into a call to a smaller instance of the same problem. A base case, 0!=1, is required to stop recursion.",
+      "Multiplication is not finished at call time. Once F(0) returns 1, waiting calls multiply and return in reverse order. Trace descending calls separately from ascending returns."
+    ],
+    "invariant": "Each call moves to a smaller nonnegative n and returns that n’s factorial.",
+    "complexity": "Time O(n), call-stack space O(n). The example restricts n to 0–20 to fit a long.",
+    "pitfall": "A base case helps only if calls move toward it. Deep recursion risks StackOverflowException; consider iteration too.",
+    "labGuide": "Watch calls accumulate then disappear in reverse order. n=0 returns 1 without multiplication; the lab uses small n.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What is 0!?",
+        "options": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": 1,
+        "explanation": "It is defined as the multiplicative identity 1, the recursion’s base case."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "For F(3), which call returns first?",
+        "options": [
+          "F(3)",
+          "F(2)",
+          "F(0)"
+        ],
+        "answer": 2,
+        "explanation": "F(0) returns before waiting calls can finish."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n), call-stack space O(n). The example restricts n to 0–20 to fit a long.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n), call-stack space O(n). The example restricts n to 0–20 to fit a long."
+      }
+    ],
+    "challenge": {
+      "title": "Iterative factorial",
+      "prompt": "Compute factorial without recursion for the same input range. 0 → 1, 5 → 120.",
+      "hint": "Start at 1 and multiply 2 through n.",
+      "explanation": "Time O(n), auxiliary space O(1), eliminating recursive stack frames."
+    },
+    "technical": {
+      "question": "Does C# guarantee tail-call optimization?",
+      "answer": "The language does not guarantee elimination of every tail-recursive frame. Use iteration or an explicit stack for large depths."
+    },
+    "reflection": "Explain why recursion and iteration can return the same result with different space costs."
+  }
+}
