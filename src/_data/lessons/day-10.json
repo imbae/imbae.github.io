@@ -1,0 +1,164 @@
+{
+  "day": 10,
+  "kind": "stack",
+  "category": "DATA STRUCTURES",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Balanced(\"(()())\"));\n\nstatic bool Balanced(string text)\n{\n    var stack = new Stack<char>();\n    foreach (char c in text)\n    {\n        if (c == '(') stack.Push(c);\n        else if (c == ')')\n        {\n            if (stack.Count == 0) return false;\n            stack.Pop();\n        }\n        else throw new ArgumentException(\"Only parentheses are allowed.\");\n    }\n    return stack.Count == 0;\n}",
+  "solution": "static bool AllBrackets(string text)\n{\n    var stack = new Stack<char>();\n    foreach (char c in text)\n    {\n        if (c is '(' or '[' or '{') { stack.Push(c); continue; }\n        char expected = c switch { ')' => '(', ']' => '[', '}' => '{', _ => throw new ArgumentException() };\n        if (stack.Count == 0 || stack.Pop() != expected) return false;\n    }\n    return stack.Count == 0;\n}",
+  "expected": "True",
+  "presets": [
+    {
+      "ko": "기본 · 올바른 중첩",
+      "en": "Default · balanced",
+      "input": [
+        "(",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")"
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "먼저 닫히는 괄호",
+      "en": "Premature close",
+      "input": [
+        ")",
+        "("
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "닫히지 않은 괄호",
+      "en": "Unclosed opening",
+      "input": [
+        "(",
+        "(",
+        ")"
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 문자열",
+      "en": "Empty string",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "가장 최근 것을 먼저 꺼내는 스택",
+    "summary": "괄호 짝 맞추기로 LIFO를 이해합니다.",
+    "concepts": [
+      "여는 괄호를 보면 스택에 넣고 닫는 괄호를 보면 가장 최근의 여는 괄호를 꺼냅니다. 중첩 구조에서 마지막으로 열린 것이 먼저 닫히기 때문에 스택이 자연스럽습니다.",
+      "닫는 괄호가 왔는데 스택이 비어 있으면 실패합니다. 모든 문자를 처리한 뒤에도 여는 괄호가 남아 있으면 실패합니다. 예제는 (와 )만 입력으로 허용하고 다른 문자는 예외로 구별합니다."
+    ],
+    "invariant": "스택에는 지금까지 열렸지만 아직 닫히지 않은 괄호만 남습니다.",
+    "complexity": "시간 O(n), 추가 공간 O(n). Stack<T>의 Push는 분할 상환 O(1), Pop은 O(1)입니다.",
+    "pitfall": "마지막 Count==0 검사만으로는 부족합니다. )처럼 앞에서부터 잘못된 입력은 발견 즉시 실패시켜야 합니다.",
+    "labGuide": "stack에 들어 있는 숫자는 여는 괄호의 인덱스입니다. 올바른 중첩, 먼저 닫힘, 닫히지 않은 입력을 비교하세요.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "(()에서 마지막 스택 크기는?",
+        "options": [
+          "0",
+          "1",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "하나의 여는 괄호가 닫히지 않고 남습니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "빈 문자열은 균형 잡힌 괄호 문자열일까?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": 0,
+        "explanation": "짝이 어긋나는 괄호가 없으므로 true입니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "시간 O(n), 추가 공간 O(n). Stack<T>의 Push는 분할 상환 O(1), Pop은 O(1)입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 시간 O(n), 추가 공간 O(n). Stack<T>의 Push는 분할 상환 O(1), Pop은 O(1)입니다."
+      }
+    ],
+    "challenge": {
+      "title": "세 종류의 괄호",
+      "prompt": "(), [], {}를 함께 검사하세요. ([{}]) → true, ([)] → false. 그 외 문자는 예외 처리합니다.",
+      "hint": "닫는 괄호마다 기대하는 여는 괄호를 결정한 뒤 Pop 결과와 비교합니다.",
+      "explanation": "종류뿐 아니라 중첩 순서까지 일치해야 합니다. 시간 O(n), 공간 O(n)."
+    },
+    "technical": {
+      "question": "재귀와 스택은 어떻게 연결될까?",
+      "answer": "함수 호출의 지역 상태와 복귀 위치는 호출 스택에 쌓입니다. 명시적인 Stack<T>로 상태를 저장하면 반복문으로 같은 순서의 탐색을 구현할 수 있습니다."
+    },
+    "reflection": "괄호 개수만 세면 ([)] 같은 입력을 판별할 수 없는 이유를 설명하세요."
+  },
+  "en": {
+    "title": "Stacks: the last item comes out first",
+    "summary": "Understand LIFO by matching parentheses.",
+    "concepts": [
+      "Push opening parentheses and pop the latest opening when a closing one arrives. Nested structures close the most recently opened part first, naturally matching a stack.",
+      "A closing parenthesis with an empty stack is invalid. Openings left at the end are invalid too. The example accepts only ( and ); other characters throw an exception."
+    ],
+    "invariant": "The stack contains exactly the openings that have not yet been closed.",
+    "complexity": "Time O(n), auxiliary space O(n). Stack<T>.Push is amortized O(1); Pop is O(1).",
+    "pitfall": "Checking only the final Count is insufficient. A leading ) must fail immediately.",
+    "labGuide": "Numbers in stack are opening indexes. Compare balanced nesting, a premature closing, and leftover openings.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What is the final stack size for (()?",
+        "options": [
+          "0",
+          "1",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "One unmatched opening remains."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Is the empty string balanced?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": 0,
+        "explanation": "There are no unmatched parentheses, so true."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n), auxiliary space O(n). Stack<T>.Push is amortized O(1); Pop is O(1).",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n), auxiliary space O(n). Stack<T>.Push is amortized O(1); Pop is O(1)."
+      }
+    ],
+    "challenge": {
+      "title": "Three kinds of brackets",
+      "prompt": "Validate (), [], {} together. ([{}]) → true; ([)] → false. Reject other characters.",
+      "hint": "Map each closing bracket to its expected opening and compare the popped value.",
+      "explanation": "Both type and nesting order must match. Time O(n), space O(n)."
+    },
+    "technical": {
+      "question": "How do recursion and stacks relate?",
+      "answer": "Function-local state and return locations live on a call stack. An explicit Stack<T> can store state for an iterative traversal in the same order."
+    },
+    "reflection": "Explain why counting brackets alone cannot validate ([)]."
+  }
+}
