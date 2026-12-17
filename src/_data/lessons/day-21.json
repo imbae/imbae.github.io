@@ -1,0 +1,175 @@
+{
+  "day": 21,
+  "kind": "stairs",
+  "category": "DYNAMIC PROGRAMMING",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Climb(5));\n\nstatic long Climb(int n)\n{\n    if (n < 0 || n > 91) throw new ArgumentOutOfRangeException(nameof(n));\n    var dp = new long[n + 1]; dp[0] = 1;\n    for (int i = 1; i <= n; i++)\n        dp[i] = checked(dp[i - 1] + (i >= 2 ? dp[i - 2] : 0));\n    return dp[n];\n}",
+  "solution": "static long ClimbCompact(int n)\n{\n    if (n < 0 || n > 91) throw new ArgumentOutOfRangeException(nameof(n));\n    long a = 1, b = 1;\n    if (n == 0) return a;\n    for (int i = 2; i <= n; i++) { long next = checked(a + b); a = b; b = next; }\n    return b;\n}",
+  "expected": "8",
+  "presets": [
+    {
+      "ko": "기본 · 계단 5칸",
+      "en": "Default · 5 stairs",
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parameter": 5
+    },
+    {
+      "ko": "기저 조건 · 0칸",
+      "en": "Base case · 0 stairs",
+      "input": [
+        0
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "계단 2칸",
+      "en": "2 stairs",
+      "input": [
+        0,
+        0,
+        0
+      ],
+      "parameter": 2
+    },
+    {
+      "ko": "계단 8칸",
+      "en": "8 stairs",
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "parameter": 8
+    }
+  ],
+  "ko": {
+    "title": "이미 푼 작은 문제를 저장하는 DP",
+    "summary": "한 번에 1칸 또는 2칸 오르는 계단의 방법 수를 셉니다.",
+    "concepts": [
+      "n번째 계단에 도착하는 마지막 행동은 n-1에서 한 칸 또는 n-2에서 두 칸입니다. 두 경우는 겹치지 않으므로 ways(n)=ways(n-1)+ways(n-2)입니다. 작은 문제의 답을 저장해 반복 계산을 없앱니다.",
+      "dp[0]=1은 아무것도 하지 않는 한 가지 방법을 뜻합니다. 빈 경우를 0으로 두면 처음 계단으로 올라가는 모든 답이 0이 됩니다. 작은 인덱스부터 채우면 필요한 이전 상태가 이미 계산되어 있습니다."
+    ],
+    "invariant": "dp[i]를 채울 때 dp[i-1]과 존재한다면 dp[i-2]가 올바른 방법 수입니다.",
+    "complexity": "시간 O(n), 테이블 공간 O(n). long 범위를 위해 예제는 0 ≤ n ≤ 91만 허용합니다.",
+    "pitfall": "방법의 순서가 다르면 다른 경우입니다. 1+2와 2+1은 같은 합이지만 서로 다른 계단 오르기 방법입니다.",
+    "labGuide": "dp 배열이 왼쪽부터 채워지는 것을 확인하세요. n=0에서는 초기값 자체가 정답이며 n=5에서는 8가지입니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "3칸 오르기의 방법 수는?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "1+1+1, 1+2, 2+1의 세 가지입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "dp[0]=1의 의미는?",
+        "options": [
+          "빈 이동 한 가지 / One empty sequence",
+          "한 칸 점프 / A jump",
+          "오류 / Error"
+        ],
+        "answer": 0,
+        "explanation": "아무 이동도 하지 않고 시작점에 머무르는 경우 한 가지입니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "시간 O(n), 테이블 공간 O(n). long 범위를 위해 예제는 0 ≤ n ≤ 91만 허용합니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 시간 O(n), 테이블 공간 O(n). long 범위를 위해 예제는 0 ≤ n ≤ 91만 허용합니다."
+      }
+    ],
+    "challenge": {
+      "title": "상수 공간으로 바꾸기",
+      "prompt": "직전 두 결과만 저장해 같은 방법 수를 반환하세요. 0 → 1, 5 → 8.",
+      "hint": "a와 b를 갱신할 때 이전 값이 덮어써지지 않도록 임시 합을 사용합니다.",
+      "explanation": "시간 O(n), 추가 공간 O(1). 전체 중간 테이블을 다시 조회할 수는 없습니다."
+    },
+    "technical": {
+      "question": "메모이제이션과 테이블 채우기의 차이는?",
+      "answer": "메모이제이션은 재귀로 필요한 상태를 요청하고 결과를 캐시하는 하향식 접근입니다. 테이블 채우기는 의존 순서대로 작은 상태부터 계산하는 상향식 접근입니다."
+    },
+    "reflection": "상태·점화식·기저 조건·계산 순서를 각각 한 문장으로 설명하세요."
+  },
+  "en": {
+    "title": "Dynamic programming: reuse solved subproblems",
+    "summary": "Count ways to climb stairs taking one or two steps.",
+    "concepts": [
+      "The last move to stair n comes from n-1 with one step or n-2 with two. These cases are disjoint, giving ways(n)=ways(n-1)+ways(n-2). Store smaller answers to avoid repeated computation.",
+      "dp[0]=1 represents the single empty sequence of moves. Setting it to zero would wipe out later counts. Fill in increasing order so every dependency is already computed."
+    ],
+    "invariant": "When filling dp[i], dp[i-1] and, if present, dp[i-2] are already correct.",
+    "complexity": "Time O(n), table space O(n). The example permits 0 ≤ n ≤ 91 to fit long results.",
+    "pitfall": "Move order matters. 1+2 and 2+1 reach the same height but are different climbing sequences.",
+    "labGuide": "Watch dp fill left to right. n=0 uses the initial value itself; n=5 has 8 ways.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "How many ways reach stair 3?",
+        "options": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "The sequences are 1+1+1, 1+2, and 2+1."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "What does dp[0]=1 represent?",
+        "options": [
+          "빈 이동 한 가지 / One empty sequence",
+          "한 칸 점프 / A jump",
+          "오류 / Error"
+        ],
+        "answer": 0,
+        "explanation": "There is one way to remain at the start: no moves."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n), table space O(n). The example permits 0 ≤ n ≤ 91 to fit long results.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n), table space O(n). The example permits 0 ≤ n ≤ 91 to fit long results."
+      }
+    ],
+    "challenge": {
+      "title": "Reduce to constant space",
+      "prompt": "Store only the previous two results while returning the same counts. 0 → 1, 5 → 8.",
+      "hint": "Use a temporary sum so updates do not overwrite needed previous values.",
+      "explanation": "Time O(n), auxiliary space O(1). The full intermediate table is no longer available."
+    },
+    "technical": {
+      "question": "Memoization versus tabulation?",
+      "answer": "Memoization requests states recursively and caches them top-down. Tabulation computes smaller states first in dependency order, bottom-up."
+    },
+    "reflection": "State the state definition, recurrence, base case, and evaluation order."
+  }
+}
