@@ -1,0 +1,182 @@
+{
+  "day": 6,
+  "kind": "prefix",
+  "category": "ARRAY PATTERNS",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(RangeSum(new[] { 2, 4, -1, 3, 5 }, 1, 3));\n\nstatic long RangeSum(int[] a, int l, int r)\n{\n    if (l < 0 || r < l || r >= a.Length)\n        throw new ArgumentOutOfRangeException();\n    long[] prefix = new long[a.Length + 1];\n    for (int i = 0; i < a.Length; i++)\n        prefix[i + 1] = prefix[i] + a[i];\n    return prefix[r + 1] - prefix[l];\n}",
+  "solution": "static long[] BuildPrefix(int[] a)\n{\n    var p = new long[a.Length + 1];\n    for (int i = 0; i < a.Length; i++) p[i + 1] = p[i] + a[i];\n    return p;\n}\nstatic long Query(long[] p, int l, int r)\n{\n    if (l < 0 || r < l || r + 1 >= p.Length) throw new ArgumentOutOfRangeException();\n    return p[r + 1] - p[l];\n}",
+  "expected": "6",
+  "presets": [
+    {
+      "ko": "기본 · [1,3] 구간",
+      "en": "Default · range [1,3]",
+      "input": [
+        2,
+        4,
+        -1,
+        3,
+        5
+      ],
+      "parameter": [
+        1,
+        3
+      ]
+    },
+    {
+      "ko": "전체 구간",
+      "en": "Full range",
+      "input": [
+        2,
+        4,
+        -1,
+        3,
+        5
+      ],
+      "parameter": [
+        0,
+        4
+      ]
+    },
+    {
+      "ko": "음수 구간",
+      "en": "Negative values",
+      "input": [
+        -3,
+        -2,
+        5
+      ],
+      "parameter": [
+        0,
+        1
+      ]
+    },
+    {
+      "ko": "원소 하나",
+      "en": "Single element",
+      "input": [
+        7
+      ],
+      "parameter": [
+        0,
+        0
+      ]
+    }
+  ],
+  "ko": {
+    "title": "한 번 쌓아 여러 번 답하는 누적 합",
+    "summary": "구간 합을 두 누적 합의 차로 계산합니다.",
+    "concepts": [
+      "같은 배열에서 여러 구간의 합을 묻는다면 매번 반복하는 대신 앞에서부터의 합을 저장합니다. prefix[i]를 앞의 i개 원소 합으로 정의하면 prefix[0]=0으로 시작합니다.",
+      "닫힌 구간 [l,r]의 합은 prefix[r+1]-prefix[l]입니다. 더하는 원소 수는 r-l+1이며, 음수가 있어도 같은 식이 성립합니다. 다만 원소를 바꾸면 뒤의 누적 합도 갱신해야 합니다."
+    ],
+    "invariant": "prefix[i+1] = prefix[i] + a[i]. 원래 배열은 바꾸지 않습니다.",
+    "complexity": "전처리 O(n), 질의 O(1), 추가 공간 O(n). 정적 배열의 반복 구간 합 질의에 적합합니다.",
+    "pitfall": "r이 포함되는 구간인지 먼저 정하세요. 큰 값의 합은 int 범위를 넘을 수 있어 C# 예제는 long으로 누적합니다.",
+    "labGuide": "prefix에 맨 앞의 0이 왜 필요한지 살펴보세요. 전체 구간과 음수 구간의 결과를 직접 계산해 비교하세요.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "prefix=[0,2,6,5,8,13]에서 [1,3]의 합은?",
+        "options": [
+          "8",
+          "6",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "prefix[4]-prefix[1]=8-2=6입니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "배열 값을 수정한 후 기존 prefix는?",
+        "options": [
+          "항상 유효 / Always valid",
+          "재계산 필요 / Needs update",
+          "정렬됨 / Sorted"
+        ],
+        "answer": 1,
+        "explanation": "수정 위치 뒤의 누적 합들이 달라집니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "전처리 O(n), 질의 O(1), 추가 공간 O(n). 정적 배열의 반복 구간 합 질의에 적합합니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 전처리 O(n), 질의 O(1), 추가 공간 O(n). 정적 배열의 반복 구간 합 질의에 적합합니다."
+      }
+    ],
+    "challenge": {
+      "title": "한 번 만들고 여러 번 질의",
+      "prompt": "BuildPrefix와 Query를 분리하세요. [2,4,-1,3]에서 Query(0,3)=8, Query(1,2)=3을 확인하세요.",
+      "hint": "크기 n+1 배열을 한 번만 만드세요.",
+      "explanation": "질의마다 prefix를 다시 만들지 않아야 O(1) 질의의 이점을 얻습니다."
+    },
+    "technical": {
+      "question": "질의가 딱 한 번이라면?",
+      "answer": "구간을 직접 더해도 O(n)이며 별도 누적 배열이 필요 없습니다. 전처리 비용과 질의 개수를 함께 비교해야 합니다."
+    },
+    "reflection": "prefix[r]가 아니라 prefix[r+1]이 필요한 이유를 작은 배열로 설명해 보세요."
+  },
+  "en": {
+    "title": "Prefix sums: prepare once, query many times",
+    "summary": "Answer range sums by subtracting two prefix totals.",
+    "concepts": [
+      "For many range-sum queries, store sums from the beginning rather than looping each time. Define prefix[i] as the sum of the first i elements, starting with prefix[0]=0.",
+      "The sum of inclusive [l,r] is prefix[r+1]-prefix[l]. It includes r-l+1 elements and works with negative values. Changing an element invalidates later prefix totals."
+    ],
+    "invariant": "prefix[i+1] = prefix[i] + a[i]. The source array stays unchanged.",
+    "complexity": "Preprocessing O(n), each query O(1), auxiliary space O(n). Suitable for repeated queries on a static array.",
+    "pitfall": "Decide whether r is included. Sums may overflow int, so the example accumulates into long.",
+    "labGuide": "Watch why prefix needs a leading zero. Calculate full-range and negative-range results before stepping.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "For prefix=[0,2,6,5,8,13], what is sum [1,3]?",
+        "options": [
+          "8",
+          "6",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "prefix[4]-prefix[1]=8-2=6."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "After changing an array element, the old prefix is?",
+        "options": [
+          "항상 유효 / Always valid",
+          "재계산 필요 / Needs update",
+          "정렬됨 / Sorted"
+        ],
+        "answer": 1,
+        "explanation": "All later prefix totals change."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Preprocessing O(n), each query O(1), auxiliary space O(n). Suitable for repeated queries on a static array.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Preprocessing O(n), each query O(1), auxiliary space O(n). Suitable for repeated queries on a static array."
+      }
+    ],
+    "challenge": {
+      "title": "Build once, query many times",
+      "prompt": "Separate BuildPrefix and Query. For [2,4,-1,3], verify Query(0,3)=8 and Query(1,2)=3.",
+      "hint": "Build the n+1 array only once.",
+      "explanation": "Rebuilding prefix per query loses the O(1) query benefit."
+    },
+    "technical": {
+      "question": "What if there is only one query?",
+      "answer": "A direct sum is O(n) without a prefix buffer. Compare preprocessing cost with the number of queries."
+    },
+    "reflection": "Use a tiny array to explain why prefix[r+1], not prefix[r], is needed."
+  }
+}
