@@ -1,0 +1,163 @@
+{
+  "day": 11,
+  "kind": "queue",
+  "category": "DATA STRUCTURES",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", ProcessJobs(new[] { 10, 20, 30, 40 })));\n\nstatic int[] ProcessJobs(int[] jobs)\n{\n    var queue = new Queue<int>();\n    var output = new List<int>();\n    foreach (int job in jobs) queue.Enqueue(job);\n    while (queue.Count > 0) output.Add(queue.Dequeue());\n    return output.ToArray();\n}",
+  "solution": "static int? NextJob(Queue<int> queue)\n{\n    return queue.TryDequeue(out int job) ? job : null;\n}",
+  "expected": "10, 20, 30, 40",
+  "presets": [
+    {
+      "ko": "기본 · 작업 4개",
+      "en": "Default · four jobs",
+      "input": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복 작업 ID",
+      "en": "Repeated job IDs",
+      "input": [
+        2,
+        2,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "한 작업",
+      "en": "One job",
+      "input": [
+        7
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 큐",
+      "en": "Empty queue",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "먼저 온 작업부터 처리하는 큐",
+    "summary": "Enqueue와 Dequeue로 FIFO 작업 흐름을 만듭니다.",
+    "concepts": [
+      "대기 줄처럼 큐는 뒤에 넣고 앞에서 꺼냅니다. 스택과 달리 먼저 들어온 것이 먼저 처리됩니다. 작업을 순서대로 소비하거나 너비 우선 탐색의 대기 목록을 관리할 때 사용합니다.",
+      "Queue<T>를 사용하면 매번 앞 원소를 제거하며 배열 전체를 당길 필요가 없습니다. Count가 0인 큐에 Dequeue를 호출하면 예외가 나므로 조건을 확인하거나 TryDequeue를 사용합니다."
+    ],
+    "invariant": "큐의 앞에는 아직 처리하지 않은 작업 중 가장 먼저 들어온 작업이 있습니다.",
+    "complexity": "n개 입력을 넣고 꺼내는 전체 시간 O(n), 추가 공간 O(n). Enqueue는 분할 상환 O(1), Dequeue는 O(1).",
+    "pitfall": "컬렉션을 열거하는 중에 수정하지 마세요. while과 Dequeue를 사용하면 처리 순서를 명확하게 드러낼 수 있습니다.",
+    "labGuide": "입력 순서와 processed 순서가 같은지 확인하세요. 큐가 비어도 이미 처리한 작업 기록은 별도로 남습니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "10,20,30을 넣은 뒤 두 번 꺼내면 남은 앞 값은?",
+        "options": [
+          "10",
+          "20",
+          "30"
+        ],
+        "answer": 2,
+        "explanation": "10과 20이 먼저 제거되어 30이 남습니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "빈 큐에서 Dequeue를 직접 호출하면?",
+        "options": [
+          "0 반환 / Returns 0",
+          "예외 / Throws",
+          "마지막 값 / Last value"
+        ],
+        "answer": 1,
+        "explanation": "InvalidOperationException이 발생합니다. TryDequeue로 실패를 다룰 수 있습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "n개 입력을 넣고 꺼내는 전체 시간 O(n), 추가 공간 O(n). Enqueue는 분할 상환 O(1), Dequeue는 O(1).",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. n개 입력을 넣고 꺼내는 전체 시간 O(n), 추가 공간 O(n). Enqueue는 분할 상환 O(1), Dequeue는 O(1)."
+      }
+    ],
+    "challenge": {
+      "title": "안전하게 다음 작업 받기",
+      "prompt": "Queue<int>에서 다음 작업을 int?로 반환하세요. 비어 있으면 null을 반환합니다. 작업 ID 0도 정상 값입니다.",
+      "hint": "TryDequeue의 bool 결과를 사용합니다.",
+      "explanation": "기본값 0과 작업 없음 상태를 null로 구분합니다."
+    },
+    "technical": {
+      "question": "Queue<T>는 여러 스레드에서 안전할까?",
+      "answer": "일반 Queue<T>의 동시 수정은 동기화가 필요합니다. 생산자·소비자 상황에서는 ConcurrentQueue<T>나 Channel<T>처럼 목적에 맞는 컬렉션을 검토하세요."
+    },
+    "reflection": "큐가 스택으로 바뀌면 처리 결과가 어떻게 달라질지 설명하세요."
+  },
+  "en": {
+    "title": "Queues: process arrivals in order",
+    "summary": "Build a FIFO workflow with Enqueue and Dequeue.",
+    "concepts": [
+      "A queue adds at the back and removes from the front. Unlike a stack, the earliest arrival is handled first. Use it for ordered jobs or a breadth-first-search frontier.",
+      "Queue<T> avoids shifting an entire array on each front removal. Dequeue on an empty queue throws; check Count or use TryDequeue."
+    ],
+    "invariant": "The front holds the earliest unprocessed arrival.",
+    "complexity": "Enqueueing and processing n jobs takes O(n) total time and O(n) space. Enqueue is amortized O(1), Dequeue O(1).",
+    "pitfall": "Do not modify the collection during enumeration. A while loop with Dequeue makes consumption explicit.",
+    "labGuide": "Compare the input order with processed order. When the queue empties, the processed history still exists separately.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "After enqueueing 10,20,30 and two dequeues, what is the front?",
+        "options": [
+          "10",
+          "20",
+          "30"
+        ],
+        "answer": 2,
+        "explanation": "10 and 20 are removed first, leaving 30."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "What does Dequeue do on an empty queue?",
+        "options": [
+          "0 반환 / Returns 0",
+          "예외 / Throws",
+          "마지막 값 / Last value"
+        ],
+        "answer": 1,
+        "explanation": "It throws InvalidOperationException. TryDequeue can handle absence."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Enqueueing and processing n jobs takes O(n) total time and O(n) space. Enqueue is amortized O(1), Dequeue O(1).",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Enqueueing and processing n jobs takes O(n) total time and O(n) space. Enqueue is amortized O(1), Dequeue O(1)."
+      }
+    ],
+    "challenge": {
+      "title": "Safely get the next job",
+      "prompt": "Return the next job as int? or null when empty. A job ID of 0 is valid.",
+      "hint": "Use the bool returned by TryDequeue.",
+      "explanation": "Null distinguishes no job from a valid zero ID."
+    },
+    "technical": {
+      "question": "Is Queue<T> thread-safe for concurrent mutation?",
+      "answer": "Concurrent modification of Queue<T> needs synchronization. Consider ConcurrentQueue<T> or Channel<T> for producer-consumer workflows."
+    },
+    "reflection": "Explain how replacing the queue with a stack changes processing order."
+  }
+}
