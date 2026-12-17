@@ -1,0 +1,167 @@
+{
+  "day": 4,
+  "kind": "selection",
+  "category": "SORT",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", SelectionSort(new[] { 6, 2, 5, 1, 4 })));\n\nstatic int[] SelectionSort(int[] a)\n{\n    for (int i = 0; i < a.Length - 1; i++)\n    {\n        int min = i;\n        for (int j = i + 1; j < a.Length; j++)\n            if (a[j] < a[min]) min = j;\n        (a[i], a[min]) = (a[min], a[i]);\n    }\n    return a;\n}",
+  "solution": "static void PlaceMaximum(int[] a)\n{\n    if (a.Length == 0) return;\n    int max = 0;\n    for (int i = 1; i < a.Length; i++)\n        if (a[i] > a[max]) max = i;\n    (a[max], a[^1]) = (a[^1], a[max]);\n}",
+  "expected": "1, 2, 4, 5, 6",
+  "presets": [
+    {
+      "ko": "기본 · 최솟값 이동",
+      "en": "Default · move the minimum",
+      "input": [
+        6,
+        2,
+        5,
+        1,
+        4
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "이미 정렬됨",
+      "en": "Already sorted",
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복값",
+      "en": "Duplicates",
+      "input": [
+        2,
+        2,
+        1
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "빈 배열",
+      "en": "Empty array",
+      "input": [],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "최솟값의 자리를 정하는 선택 정렬",
+    "summary": "남은 구간에서 가장 작은 값을 골라 앞에 놓습니다.",
+    "concepts": [
+      "선택 정렬은 정렬된 접두 구간과 아직 정렬하지 않은 접미 구간으로 나눕니다. i번째 회차마다 i부터 끝까지 최솟값의 인덱스를 찾고 a[i]와 한 번 교환합니다.",
+      "버블 정렬과 비교하면 원소 교환 횟수는 적지만, 최솟값을 확실히 알아야 하므로 정렬된 입력에서도 남은 전체 구간을 비교합니다. 비교 비용과 교환 비용을 따로 생각하는 연습입니다."
+    ],
+    "invariant": "회차 시작 시 [0, i)는 가장 작은 i개 값이 오름차순으로 배치되어 있습니다.",
+    "complexity": "모든 경우 시간 O(n²), 추가 공간 O(1). 표준 교환 구현은 안정 정렬이 아닙니다.",
+    "pitfall": "최솟값 자체가 아니라 인덱스를 기억하세요. 교환은 후보를 비교할 때마다 하지 않고 내부 반복이 끝난 뒤 한 번 합니다.",
+    "labGuide": "min 후보가 바뀌는 순간과 실제 교환 순간을 구분하세요. 이미 정렬된 경우에도 비교 단계가 남아 있습니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "[6,2,5,1,4]의 첫 교환 이후 첫 값은?",
+        "options": [
+          "6",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "남은 전체 구간의 최솟값 1을 인덱스 0에 놓습니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "이미 정렬된 입력의 시간 복잡도는?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": 2,
+        "explanation": "최솟값을 찾는 내부 순회는 그대로 수행됩니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "모든 경우 시간 O(n²), 추가 공간 O(1). 표준 교환 구현은 안정 정렬이 아닙니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 모든 경우 시간 O(n²), 추가 공간 O(1). 표준 교환 구현은 안정 정렬이 아닙니다."
+      }
+    ],
+    "challenge": {
+      "title": "최댓값을 뒤로 보내기",
+      "prompt": "한 번 순회로 최댓값 인덱스를 찾고 마지막 값과 교환하세요. 빈 배열이면 아무것도 하지 않습니다.",
+      "hint": "최솟값 선택의 비교 방향과 목적지만 바꿔보세요.",
+      "explanation": "시간 O(n), 추가 공간 O(1). 나머지 구간은 정렬되지 않을 수 있습니다."
+    },
+    "technical": {
+      "question": "교환 횟수가 적으면 항상 더 빠를까?",
+      "answer": "아닙니다. 비교 횟수, 메모리 접근 패턴, 데이터 크기, 비교 함수의 비용까지 영향을 줍니다. 선택 정렬은 교환이 O(n)이어도 비교는 O(n²)입니다."
+    },
+    "reflection": "선택 정렬의 정렬된 접두 구간을 말로 증명해 보세요."
+  },
+  "en": {
+    "title": "Selection sort: place the next minimum",
+    "summary": "Choose the smallest remaining value and put it at the front.",
+    "concepts": [
+      "Selection sort separates a sorted prefix from an unsorted suffix. On pass i, find the minimum index from i to the end, then swap it with a[i].",
+      "Compared with bubble sort, it uses fewer swaps. But even sorted input requires scanning the remaining suffix to certify its minimum. Separate comparison cost from swap cost."
+    ],
+    "invariant": "At the start of pass i, [0, i) contains the smallest i values in sorted order.",
+    "complexity": "Time O(n²) in all cases, auxiliary space O(1). The standard swapping implementation is not stable.",
+    "pitfall": "Remember the minimum index, not only its value. Swap once after the inner scan rather than on every comparison.",
+    "labGuide": "Distinguish a change of minimum candidate from an actual swap. Sorted input still requires comparison steps.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What is the first value after the first swap?",
+        "options": [
+          "6",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "The minimum 1 is placed at index 0."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "What is the time complexity on sorted input?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": 2,
+        "explanation": "The inner minimum scans still run."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n²) in all cases, auxiliary space O(1). The standard swapping implementation is not stable.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n²) in all cases, auxiliary space O(1). The standard swapping implementation is not stable."
+      }
+    ],
+    "challenge": {
+      "title": "Place the maximum at the end",
+      "prompt": "Find a maximum index in one scan and swap it with the last element. Do nothing for empty input.",
+      "hint": "Reverse the minimum comparison and change its destination.",
+      "explanation": "Time O(n), space O(1). The rest of the array may remain unsorted."
+    },
+    "technical": {
+      "question": "Do fewer swaps always mean faster sorting?",
+      "answer": "No. Comparisons, memory access, data size and comparator cost all matter. Selection sort uses O(n) swaps but O(n²) comparisons."
+    },
+    "reflection": "Explain why its sorted-prefix invariant is preserved."
+  }
+}
