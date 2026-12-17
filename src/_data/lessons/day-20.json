@@ -1,0 +1,178 @@
+{
+  "day": 20,
+  "kind": "greedy",
+  "category": "GREEDY",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(Schedule(new[] {(0,3),(1,2),(3,5),(4,7),(5,6)}));\n\nstatic int Schedule((int start, int end)[] intervals)\n{\n    if (intervals.Any(x => x.start >= x.end)) throw new ArgumentException();\n    var sorted = intervals.OrderBy(x => x.end).ThenBy(x => x.start).ToArray();\n    int count = 0, end = int.MinValue;\n    foreach (var item in sorted)\n        if (item.start >= end) { count++; end = item.end; }\n    return count;\n}",
+  "solution": "static (int start, int end)[] Selected((int start, int end)[] intervals)\n{\n    if (intervals.Any(x => x.start >= x.end)) throw new ArgumentException();\n    var result = new List<(int start, int end)>();\n    int end = int.MinValue;\n    foreach (var x in intervals.OrderBy(x => x.end).ThenBy(x => x.start))\n        if (x.start >= end) { result.Add(x); end = x.end; }\n    return result.ToArray();\n}",
+  "expected": "3",
+  "presets": [
+    {
+      "ko": "기본 · 일정 최대 개수",
+      "en": "Default · maximum interval count",
+      "input": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "parameter": [
+        3,
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "ko": "모두 겹침",
+      "en": "All overlap",
+      "input": [
+        0,
+        1,
+        2
+      ],
+      "parameter": [
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "ko": "경계에서 이어짐",
+      "en": "Touching endpoints",
+      "input": [
+        0,
+        2,
+        4
+      ],
+      "parameter": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "ko": "빈 일정",
+      "en": "No intervals",
+      "input": [],
+      "parameter": []
+    }
+  ],
+  "ko": {
+    "title": "가장 일찍 끝나는 일정부터 고르기",
+    "summary": "겹치지 않는 일정의 최대 개수를 선택합니다.",
+    "concepts": [
+      "각 일정이 [start,end) 시간을 차지하고 start<end라고 가정합니다. 서로 겹치지 않는 일정 수를 최대로 하려면 종료 시간이 빠른 순으로 정렬한 뒤 가능한 것을 선택합니다. 종료와 다음 시작이 같으면 함께 선택할 수 있습니다.",
+      "교환 논증: 최적해의 첫 일정보다 더 일찍 끝나는 일정을 대신 선택해도 뒤에 가능한 일정이 줄어들지 않습니다. 이 선택을 반복하면 최적해에 도달합니다. 그리디는 직관만으로 적용하지 않고 이 안전성을 증명해야 합니다."
+    ],
+    "invariant": "선택한 일정들은 겹치지 않으며 end는 마지막 선택의 종료 시간입니다.",
+    "complexity": "정렬 O(n log n), 순회 O(n), 정렬용 복사 O(n). 목표는 일정 개수의 최대화입니다.",
+    "pitfall": "일정마다 보상이 다르면 이 전략이 최대 총보상을 보장하지 않습니다. 개수 최대화와 가중치 최대화를 구별하세요.",
+    "labGuide": "start→end 칸은 종료 시각 순으로 정렬됩니다. 겹치는 긴 일정과 짧은 일정들을 비교하고 chosen이 늘어나는 조건을 확인하세요.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "이 문제의 정렬 기준은?",
+        "options": [
+          "시작 시각 / Start",
+          "종료 시각 / Finish",
+          "길이 / Duration"
+        ],
+        "answer": 1,
+        "explanation": "가장 일찍 끝나는 일정이 이후 선택의 여지를 가장 많이 남깁니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "[0,2)와 [2,4)는 함께 고를 수 있나요?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 0,
+        "explanation": "반열린 구간이므로 경계 2에서 겹치지 않습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "정렬 O(n log n), 순회 O(n), 정렬용 복사 O(n). 목표는 일정 개수의 최대화입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 정렬 O(n log n), 순회 O(n), 정렬용 복사 O(n). 목표는 일정 개수의 최대화입니다."
+      }
+    ],
+    "challenge": {
+      "title": "선택한 일정 반환",
+      "prompt": "최대 개수만이 아니라 선택한 일정 배열을 종료 시간 순서로 반환하세요.",
+      "hint": "선택 조건을 만족할 때 List에 저장합니다.",
+      "explanation": "정렬과 선택 규칙은 동일합니다. 입력 배열은 변경하지 않습니다."
+    },
+    "technical": {
+      "question": "가장 짧은 일정부터 고르면 어떨까?",
+      "answer": "짧은 일정 하나가 서로 겹치지 않는 두 긴 일정 사이를 가로질러 둘 다 막을 수 있습니다. 종료 시각 전략의 교환 논증과 달리 길이 기준은 같은 안전성을 갖지 않습니다."
+    },
+    "reflection": "종료 시간이 빠른 일정을 고르는 선택이 안전한 이유를 교환 논증으로 말해 보세요."
+  },
+  "en": {
+    "title": "Greedy scheduling: choose the earliest finish",
+    "summary": "Select the maximum number of non-overlapping intervals.",
+    "concepts": [
+      "Assume intervals occupy [start,end) with start<end. Sort by finishing time and repeatedly choose compatible intervals to maximize their count. An interval may start exactly when the previous one ends.",
+      "Exchange argument: replacing the first interval of an optimal solution with an earlier-finishing one leaves at least as much room afterward. Repeat this safe choice. Greedy needs a proof, not just intuition."
+    ],
+    "invariant": "Selected intervals do not overlap; end is the last selected finish time.",
+    "complexity": "Sorting O(n log n), scan O(n), sorting copy O(n). The objective is maximum interval count.",
+    "pitfall": "If intervals have different rewards, this rule does not guarantee maximum reward. Distinguish counting from weighted scheduling.",
+    "labGuide": "Cells display start→end sorted by finish. Compare a long overlapping interval with shorter ones and watch when chosen grows.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "What is the sorting key for this problem?",
+        "options": [
+          "시작 시각 / Start",
+          "종료 시각 / Finish",
+          "길이 / Duration"
+        ],
+        "answer": 1,
+        "explanation": "Earliest finish leaves the most room afterward."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Can [0,2) and [2,4) both be selected?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 0,
+        "explanation": "Half-open intervals do not overlap at endpoint 2."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Sorting O(n log n), scan O(n), sorting copy O(n). The objective is maximum interval count.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Sorting O(n log n), scan O(n), sorting copy O(n). The objective is maximum interval count."
+      }
+    ],
+    "challenge": {
+      "title": "Return the selected intervals",
+      "prompt": "Return the selected interval array in finishing-time order, not just its count.",
+      "hint": "Store each selected interval in a List.",
+      "explanation": "The sorting and selection rules stay the same; input remains unchanged."
+    },
+    "technical": {
+      "question": "Why not choose shortest intervals first?",
+      "answer": "A short interval can straddle the boundary between two compatible longer ones and block both. Duration lacks the same exchange guarantee."
+    },
+    "reflection": "Explain the earliest-finish choice using an exchange argument."
+  }
+}
