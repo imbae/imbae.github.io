@@ -1,0 +1,171 @@
+{
+  "day": 3,
+  "kind": "bubble",
+  "category": "SORT",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", BubbleSort(new[] { 5, 1, 4, 2, 8 })));\n\nstatic int[] BubbleSort(int[] a)\n{\n    for (int end = a.Length - 1; end > 0; end--)\n    {\n        bool swapped = false;\n        for (int j = 0; j < end; j++)\n        {\n            if (a[j] <= a[j + 1]) continue;\n            (a[j], a[j + 1]) = (a[j + 1], a[j]);\n            swapped = true;\n        }\n        if (!swapped) break;\n    }\n    return a;\n}",
+  "solution": "static int BubblePass(int[] a)\n{\n    int swaps = 0;\n    for (int j = 0; j + 1 < a.Length; j++)\n        if (a[j] > a[j + 1])\n        {\n            (a[j], a[j + 1]) = (a[j + 1], a[j]);\n            swaps++;\n        }\n    return swaps;\n}",
+  "expected": "1, 2, 4, 5, 8",
+  "presets": [
+    {
+      "ko": "기본 · 뒤섞인 배열",
+      "en": "Default · mixed array",
+      "input": [
+        5,
+        1,
+        4,
+        2,
+        8
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "이미 정렬됨",
+      "en": "Already sorted",
+      "input": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중복과 음수",
+      "en": "Duplicates and negatives",
+      "input": [
+        3,
+        -1,
+        3,
+        0
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "원소 하나",
+      "en": "One element",
+      "input": [
+        7
+      ],
+      "parameter": 0
+    }
+  ],
+  "ko": {
+    "title": "인접한 값부터, 버블 정렬",
+    "summary": "교환을 반복하며 가장 큰 값을 오른쪽 끝으로 보냅니다.",
+    "concepts": [
+      "정렬은 값의 순서를 정하는 작업입니다. 버블 정렬은 이웃한 두 값을 비교해 왼쪽이 더 크면 교환합니다. 한 번 왼쪽에서 오른쪽으로 지나가면 최댓값 하나가 끝에 도착합니다.",
+      "다음 회차에서는 이미 정렬된 끝부분을 제외합니다. 한 회차 동안 교환이 한 번도 없었다면 전체가 정렬된 상태이므로 종료할 수 있습니다. 이 조기 종료가 이미 정렬된 입력의 비용을 줄입니다."
+    ],
+    "invariant": "회차가 끝나면 end 위치부터 오른쪽은 최종 정렬 위치입니다.",
+    "complexity": "최악·평균 시간 O(n²), 조기 종료가 있는 최선 O(n). 추가 공간 O(1), 안정 정렬입니다.",
+    "pitfall": "같은 값도 >= 조건으로 교환하면 원래 순서를 깨뜨릴 수 있습니다. 안정성을 유지하려면 >일 때만 교환하세요.",
+    "labGuide": "기본 입력의 각 교환과 end 경계를 확인하세요. 이미 정렬된 입력에서는 비교는 하지만 교환 없이 일찍 끝납니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "[5, 1, 4, 2, 8]의 첫 회차가 끝나면 오른쪽 끝에 있는 값은?",
+        "options": [
+          "1",
+          "5",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "한 회차는 최댓값 8의 최종 위치를 확정합니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "교환이 한 번도 없었던 회차 뒤에는?",
+        "options": [
+          "종료 가능 / Stop",
+          "처음부터 교환 / Swap again",
+          "오류 / Error"
+        ],
+        "answer": 0,
+        "explanation": "모든 인접 쌍이 순서에 맞으므로 전체가 정렬되었습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "최악·평균 시간 O(n²), 조기 종료가 있는 최선 O(n). 추가 공간 O(1), 안정 정렬입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 최악·평균 시간 O(n²), 조기 종료가 있는 최선 O(n). 추가 공간 O(1), 안정 정렬입니다."
+      }
+    ],
+    "challenge": {
+      "title": "한 회차의 교환 수",
+      "prompt": "[3,2,1]에 왼쪽→오른쪽 한 회차만 수행하고 교환 수 2를 반환하세요. 배열은 [2,1,3]이 됩니다.",
+      "hint": "비교 범위는 j < Length - 1입니다.",
+      "explanation": "한 회차는 O(n), 추가 공간 O(1). 전체 정렬 함수와 구별하세요."
+    },
+    "technical": {
+      "question": "안정 정렬은 무엇을 보존할까?",
+      "answer": "키가 같은 항목들의 기존 상대 순서를 보존합니다. 숫자만 보면 드러나지 않지만 (점수, 이름)처럼 부가 정보가 있는 항목에서 중요합니다."
+    },
+    "reflection": "조기 종료가 있어도 왜 최악의 시간 복잡도는 O(n²)인지 설명해 보세요."
+  },
+  "en": {
+    "title": "Bubble sort: compare neighboring values",
+    "summary": "Repeated swaps move the largest value to the right edge.",
+    "concepts": [
+      "Sorting establishes value order. Bubble sort compares neighboring values and swaps when the left is larger. One left-to-right pass puts a maximum at the end.",
+      "Exclude the sorted suffix on the next pass. If no swap happens during an entire pass, the array is sorted and we can stop early. This improves the already-sorted case."
+    ],
+    "invariant": "After each pass, the suffix starting at end is in its final sorted position.",
+    "complexity": "Worst/average time O(n²), best O(n) with early exit. Auxiliary space O(1); stable.",
+    "pitfall": "Swapping equal values with >= can break stability. Swap only when the left value is strictly greater.",
+    "labGuide": "Watch swaps and the end boundary. Sorted input still performs comparisons, but exits after a pass with no swaps.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "Which value is at the right edge after the first pass?",
+        "options": [
+          "1",
+          "5",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "One pass fixes a maximum, 8, at the final position."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "After a pass with no swaps?",
+        "options": [
+          "종료 가능 / Stop",
+          "처음부터 교환 / Swap again",
+          "오류 / Error"
+        ],
+        "answer": 0,
+        "explanation": "Every adjacent pair is ordered, so the entire array is sorted."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Worst/average time O(n²), best O(n) with early exit. Auxiliary space O(1); stable.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Worst/average time O(n²), best O(n) with early exit. Auxiliary space O(1); stable."
+      }
+    ],
+    "challenge": {
+      "title": "Count swaps in one pass",
+      "prompt": "Perform exactly one pass on [3,2,1] and return 2 swaps. The array becomes [2,1,3].",
+      "hint": "Compare while j < Length - 1.",
+      "explanation": "One pass is O(n), space O(1); it is not a complete sort."
+    },
+    "technical": {
+      "question": "What does a stable sort preserve?",
+      "answer": "It preserves the relative order of items with equal keys. This matters for records such as (score, name), even when plain numbers hide it."
+    },
+    "reflection": "Explain why early exit does not change the O(n²) worst case."
+  }
+}
