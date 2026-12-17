@@ -1,0 +1,162 @@
+{
+  "day": 17,
+  "kind": "dfs",
+  "category": "GRAPH",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", DepthFirst(new[] {new[]{1,2},new[]{3},new[]{3},new[]{4},Array.Empty<int>()}, 0)));\n\nstatic int[] DepthFirst(int[][] graph, int start)\n{\n    if (start < 0 || start >= graph.Length) throw new ArgumentOutOfRangeException();\n    var stack = new Stack<int>(); stack.Push(start);\n    var seen = new bool[graph.Length]; var order = new List<int>();\n    while (stack.Count > 0)\n    {\n        int u = stack.Pop();\n        if (seen[u]) continue;\n        seen[u] = true; order.Add(u);\n        for (int i = graph[u].Length - 1; i >= 0; i--)\n            if (!seen[graph[u][i]]) stack.Push(graph[u][i]);\n    }\n    return order.ToArray();\n}",
+  "solution": "static bool Reachable(int[][] graph, int start, int target)\n{\n    if (target < 0 || target >= graph.Length) throw new ArgumentOutOfRangeException();\n    return DepthFirst(graph, start).Contains(target);\n}",
+  "expected": "0, 1, 3, 4, 2",
+  "presets": [
+    {
+      "ko": "기본 · 시작 정점 0",
+      "en": "Default · start 0",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중간 시작 · 2",
+      "en": "Start 2",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 2
+    },
+    {
+      "ko": "도달 가능한 곳 없음 · 4",
+      "en": "Only start reachable · 4",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 4
+    }
+  ],
+  "ko": {
+    "title": "한 갈래를 끝까지 따라가는 DFS",
+    "summary": "명시적 스택으로 깊이 우선 탐색을 구현합니다.",
+    "concepts": [
+      "DFS는 한 방향을 가능한 깊게 따라간 뒤 되돌아옵니다. 재귀 호출로 구현할 수도 있지만 깊이가 클 때는 명시적 스택이 호출 스택의 한계를 피하는 데 도움이 됩니다.",
+      "이 예제는 스택에서 꺼낼 때 방문 여부를 확인합니다. 같은 정점의 중복 후보가 들어갈 수 있지만 이미 방문했다면 건너뜁니다. 인접 리스트 순서대로 방문하기 위해 이웃을 역순으로 push합니다."
+    ],
+    "invariant": "order에는 한 번씩만 방문한 정점이 기록되고, 스택에는 아직 확인할 후보가 남습니다.",
+    "complexity": "인접 리스트에서 시간 O(V+E). 이 구현의 후보 스택은 중복을 포함해 최악 O(V+E) 공간을 사용합니다.",
+    "pitfall": "DFS의 최초 도달 경로가 최단 경로라는 보장은 없습니다. 도달 가능성 탐색과 최단 거리 문제를 구분하세요.",
+    "labGuide": "BFS와 같은 그래프에서 frontier와 방문 순서를 비교하세요. 마지막으로 넣은 이웃이 먼저 꺼내지는지 확인합니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "기본 그래프에서 1 뒤에 방문하는 정점은?",
+        "options": [
+          "2",
+          "3",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "깊이 우선이므로 1의 이웃 3을 먼저 따라갑니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "DFS가 항상 최단 간선 수 경로를 찾을까요?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 1,
+        "explanation": "깊이 우선 순서는 거리 순서가 아닙니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "인접 리스트에서 시간 O(V+E). 이 구현의 후보 스택은 중복을 포함해 최악 O(V+E) 공간을 사용합니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 인접 리스트에서 시간 O(V+E). 이 구현의 후보 스택은 중복을 포함해 최악 O(V+E) 공간을 사용합니다."
+      }
+    ],
+    "challenge": {
+      "title": "목표 도달 가능성",
+      "prompt": "DepthFirst 결과를 사용해 목표 정점까지 갈 수 있는지 bool로 반환하세요. 시작점 자신은 도달 가능합니다.",
+      "hint": "순회 결과에 target이 포함되는지 검사합니다.",
+      "explanation": "순회와 결과 검색을 합쳐도 O(V+E)입니다. 목표 정점 번호의 범위도 확인합니다."
+    },
+    "technical": {
+      "question": "방문 표시 없이 순환 그래프를 돌면?",
+      "answer": "이미 지나온 정점으로 계속 돌아가 종료하지 않을 수 있습니다. 방문 배열이나 집합은 단순 최적화가 아니라 종료와 정확성을 위한 장치입니다."
+    },
+    "reflection": "BFS와 DFS의 자료구조 차이가 방문 순서를 어떻게 바꾸는지 설명하세요."
+  },
+  "en": {
+    "title": "DFS: follow one branch deeply",
+    "summary": "Implement depth-first traversal with an explicit stack.",
+    "concepts": [
+      "DFS follows one branch deeply before returning. Recursion is natural, but an explicit stack helps avoid call-stack limits on deep inputs.",
+      "This version checks visited status when popping. Duplicate candidates may exist, but visited vertices are skipped. Push neighbors in reverse order to visit in adjacency-list order."
+    ],
+    "invariant": "order records each visited vertex once; the stack holds candidates still to examine.",
+    "complexity": "Adjacency-list time O(V+E). This duplicate-candidate stack may use O(V+E) space in the worst case.",
+    "pitfall": "The first DFS path is not necessarily shortest. Distinguish reachability from shortest-path problems.",
+    "labGuide": "Compare frontier and visit order with BFS on the same graph. The last pushed neighbor is popped first.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "In the default graph, which vertex follows 1?",
+        "options": [
+          "2",
+          "3",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "DFS follows neighbor 3 of vertex 1 before returning."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Does DFS always find a minimum-edge path?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": 1,
+        "explanation": "Depth-first order is not distance order."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Adjacency-list time O(V+E). This duplicate-candidate stack may use O(V+E) space in the worst case.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Adjacency-list time O(V+E). This duplicate-candidate stack may use O(V+E) space in the worst case."
+      }
+    ],
+    "challenge": {
+      "title": "Reachability to a target",
+      "prompt": "Use DepthFirst to return whether a target is reachable. The start reaches itself.",
+      "hint": "Check whether traversal includes target.",
+      "explanation": "Traversal plus result scanning remains O(V+E). Validate the target vertex too."
+    },
+    "technical": {
+      "question": "What happens without visited checks on a cyclic graph?",
+      "answer": "Traversal may keep revisiting vertices and fail to terminate. A visited structure is required for correctness, not merely speed."
+    },
+    "reflection": "Explain how queue versus stack changes traversal order."
+  }
+}
