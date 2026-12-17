@@ -1,0 +1,18 @@
+{% set en = lang == 'en' %}
+{% set prefix = '/en' if en else '' %}
+<link rel="stylesheet" href="/assets/css/algorithms.css">
+<div class="algo-shell">
+  <header class="algo-hero">
+    <p class="algo-kicker">LEARNING JOURNAL / C#</p>
+    <h1>{{ 'Algorithms' if en else '알고리즘' }}<span class="algo-dot">.</span></h1>
+    <p class="algo-lead">{{ 'Think it. Trace it. Code it.' if en else '생각하고, 눈으로 따라가고, 코드로 옮기기.' }}</p>
+    <p>{{ 'Small experiments for understanding how code solves problems. Start with one array.' if en else '정답을 외우기보다 코드가 문제를 푸는 과정을 이해합니다. 작은 배열 하나부터 시작해 보세요.' }}</p>
+  </header>
+  <div class="algo-board-meta"><span>01 {{ 'LESSON' if en else '개의 학습 기록' }}</span><span>C# · BEGINNER · INTERACTIVE</span></div>
+  <a class="algo-lesson-card" href="{{ prefix }}/algorithms/day-1/">
+    <span class="algo-day">01</span>
+    <div><p class="algo-kicker">DAY 01 / {{ 'FOUNDATIONS' if en else '기초 다지기' }}</p><h2>{{ 'Find a number, understand an algorithm' if en else '숫자 하나를 찾으며, 알고리즘 이해하기' }}</h2><p>{{ 'Arrays · Linear search · Big O · C#' if en else '배열 · 선형 탐색 · 시간 복잡도 · C#' }}</p><span class="algo-pill">{{ 'Interactive lab' if en else '직접 조작하는 실습' }}</span> <span class="algo-pill">{{ '3 practice questions' if en else '연습 문제 3개' }}</span></div>
+    <span class="algo-card-arrow" aria-hidden="true">↗</span>
+  </a>
+  <p class="algo-board-note">{{ 'One concept at a time. More lessons will grow from here.' if en else '하루에 하나의 개념을 확실하게. 학습 기록을 차근차근 쌓아갑니다.' }}</p>
+</div>

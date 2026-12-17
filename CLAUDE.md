@@ -33,7 +33,7 @@ src/
     js/   main.js
   ko/                       한국어 페이지 (permalink 에서 /ko 제거 → 루트)
   en/                       영어 페이지 (permalink /en/... 유지)
-    {index, work/, projects/, notes/, bookshelf/, portfolio/, about, now, uses}
+    {index, work/, projects/, notes/, algorithms/, portfolio/, about, now, uses}
   notes/
     ko/*.md  en/*.md        글(노트). frontmatter 로 project·tags·key 연결
   feed/ko.njk feed/en.njk   Atom 피드
@@ -47,7 +47,7 @@ docs/                       개발 메모 (빌드 산출물서 제외)
 |--------|--------|
 | 프로필·연락처·내비게이션·UI 문구 | `src/_data/site.js` |
 | 프로젝트 추가/수정 (업무·개인·취미) | `src/_data/projects.js` |
-| 독서 기록 | `src/_data/books.js` |
+| 알고리즘 학습 | `src/{ko,en}/algorithms/` + `_includes/partials/algorithm-*.njk` |
 | 글 추가 | `src/notes/ko/<슬러그>.md` (+ 영어면 `src/notes/en/<슬러그>.md`) |
 | 정적 페이지 문구 (about/now/uses) | `src/ko/*.md`, `src/en/*.md` |
 
@@ -115,3 +115,9 @@ npm run build    # _site/ 정적 빌드
 - `assets/images/` 아래 프로필 사진·프로젝트 스크린샷·`og-image.png`(1200×630),
   준비되면 `base.njk` 의 `og:image` 주석 해제
 - Cloudflare / 커스텀 도메인 (선택)
+
+## 알고리즘 학습 게시판
+
+- `/algorithms/`, `/en/algorithms/`: 학습 목록. 기존 책장 메뉴를 대체하며 `/bookshelf/`에는 이동 안내를 유지합니다. 기존 books.js 데이터는 보존합니다.
+- `day-1/`: 배열·선형 탐색·시간 복잡도. 공유 템플릿 `algorithm-lesson.njk`, 전용 CSS/JS `algorithms.*`. 외부 라이브러리 없이 동작합니다.
+- 시각화는 C# 예제의 동작 모델입니다. 실제 C# 실행기나 서버 채점 기능은 없습니다. 퀴즈 결과는 현재 페이지에서만 유지됩니다.

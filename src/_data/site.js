@@ -24,7 +24,7 @@ export default {
     { url: "/work/", label: { ko: "업무", en: "Work" } },
     { url: "/projects/", label: { ko: "개인 프로젝트", en: "Projects" } },
     { url: "/notes/", label: { ko: "글", en: "Notes" } },
-    { url: "/bookshelf/", label: { ko: "책장", en: "Bookshelf" } },
+    { url: "/algorithms/", label: { ko: "알고리즘", en: "Algorithms" } },
     { url: "/portfolio/", label: { ko: "포트폴리오", en: "Portfolio" } },
     { url: "/about/", label: { ko: "소개", en: "About" } },
   ],
