@@ -1,0 +1,167 @@
+{
+  "day": 7,
+  "kind": "twoPointers",
+  "category": "ARRAY PATTERNS",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(HasPair(new[] { 1, 2, 4, 7, 11 }, 9));\n\nstatic bool HasPair(int[] a, long target)\n{\n    int l = 0, r = a.Length - 1;\n    while (l < r)\n    {\n        long sum = (long)a[l] + a[r];\n        if (sum == target) return true;\n        if (sum < target) l++;\n        else r--;\n    }\n    return false;\n}",
+  "solution": "static (int, int) PairIndexes(int[] a, long target)\n{\n    int l = 0, r = a.Length - 1;\n    while (l < r)\n    {\n        long sum = (long)a[l] + a[r];\n        if (sum == target) return (l, r);\n        if (sum < target) l++; else r--;\n    }\n    return (-1, -1);\n}",
+  "expected": "True",
+  "presets": [
+    {
+      "ko": "기본 · 목표 9",
+      "en": "Default · target 9",
+      "input": [
+        1,
+        2,
+        4,
+        7,
+        11
+      ],
+      "parameter": 9
+    },
+    {
+      "ko": "쌍 없음 · 목표 20",
+      "en": "No pair · target 20",
+      "input": [
+        1,
+        2,
+        4,
+        7,
+        11
+      ],
+      "parameter": 20
+    },
+    {
+      "ko": "중복값 두 개",
+      "en": "Two equal values",
+      "input": [
+        2,
+        2
+      ],
+      "parameter": 4
+    },
+    {
+      "ko": "원소 하나",
+      "en": "One element",
+      "input": [
+        2
+      ],
+      "parameter": 4
+    }
+  ],
+  "ko": {
+    "title": "양끝에서 만나는 투 포인터",
+    "summary": "정렬된 배열에서 목표 합을 만드는 서로 다른 두 위치를 찾습니다.",
+    "concepts": [
+      "모든 쌍을 비교하면 O(n²)입니다. 오름차순 배열에서는 가장 왼쪽과 오른쪽 값을 더한 뒤, 합이 작으면 왼쪽을 키우고 합이 크면 오른쪽을 줄일 수 있습니다.",
+      "현재 합이 작을 때 오른쪽 값을 더 작게 해서는 답이 되지 않습니다. 이 단조성이 후보를 안전하게 버리는 근거입니다. l<r 조건으로 같은 원소를 두 번 쓰지 않습니다."
+    ],
+    "invariant": "버린 경계 원소로 만들 수 있는 남은 쌍에는 정답이 없습니다. 후보는 l과 r 사이에 남습니다.",
+    "complexity": "정렬된 입력에서 시간 O(n), 추가 공간 O(1). 정렬 비용은 별도입니다.",
+    "pitfall": "정렬하지 않은 배열에서 같은 이동 규칙을 쓰면 답을 놓칩니다. 원래 인덱스가 필요하다면 정렬 중 위치 정보도 보존하세요.",
+    "labGuide": "합이 목표보다 클 때 어느 포인터가 움직이는지 예상하세요. 원소 하나인 경우 같은 위치를 두 번 사용할 수 없습니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "[1,2,4,7,11], 목표 9에서 첫 이동은?",
+        "options": [
+          "l++",
+          "r--",
+          "둘 다 / Both"
+        ],
+        "answer": 1,
+        "explanation": "1+11=12>9이므로 r을 줄여 합을 낮춥니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "[2]에서 목표 4를 만들 수 있을까?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": 1,
+        "explanation": "서로 다른 두 인덱스가 필요합니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "정렬된 입력에서 시간 O(n), 추가 공간 O(1). 정렬 비용은 별도입니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 정렬된 입력에서 시간 O(n), 추가 공간 O(1). 정렬 비용은 별도입니다."
+      }
+    ],
+    "challenge": {
+      "title": "쌍의 인덱스 반환",
+      "prompt": "정렬 배열의 쌍을 찾으면 (l,r), 없으면 (-1,-1)을 반환하세요. [1,2,4,7,11], 9 → (1,3).",
+      "hint": "발견 조건에서 bool 대신 튜플을 반환합니다.",
+      "explanation": "여러 쌍이 있을 때 하나만 반환하는 계약입니다."
+    },
+    "technical": {
+      "question": "정렬 전 원래 인덱스는 어떻게 보존할까?",
+      "answer": "값과 원래 인덱스를 튜플로 묶고 값 기준으로 정렬합니다. 투 포인터로 찾은 뒤 튜플의 원래 인덱스를 반환합니다."
+    },
+    "reflection": "한 포인터의 이동이 왜 정답 후보를 버리지 않는지 설명해 보세요."
+  },
+  "en": {
+    "title": "Two pointers: approach from both ends",
+    "summary": "Find two distinct positions with a target sum in sorted input.",
+    "concepts": [
+      "Checking all pairs takes O(n²). In a sorted array, add the leftmost and rightmost values: move left rightward if too small, or right leftward if too large.",
+      "When the current sum is too small, reducing the right value cannot help. Monotonicity justifies discarding candidates. l<r prevents using the same element twice."
+    ],
+    "invariant": "Discarded boundary elements cannot form a solution with remaining candidates. Any solution remains between l and r.",
+    "complexity": "Time O(n), auxiliary space O(1) for sorted input. Sorting cost is additional.",
+    "pitfall": "Using these moves on unsorted input can miss solutions. Preserve original positions if indexes are needed after sorting.",
+    "labGuide": "Predict which pointer moves when the sum is too large. A one-element input cannot use the same position twice.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "For [1,2,4,7,11], target 9, what moves first?",
+        "options": [
+          "l++",
+          "r--",
+          "둘 다 / Both"
+        ],
+        "answer": 1,
+        "explanation": "1+11=12>9, so decrease r."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "Can [2] make target 4?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": 1,
+        "explanation": "Two distinct indexes are required."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "Time O(n), auxiliary space O(1) for sorted input. Sorting cost is additional.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. Time O(n), auxiliary space O(1) for sorted input. Sorting cost is additional."
+      }
+    ],
+    "challenge": {
+      "title": "Return pair indexes",
+      "prompt": "Return (l,r) for a pair or (-1,-1). [1,2,4,7,11], 9 → (1,3).",
+      "hint": "Return a tuple instead of a bool when found.",
+      "explanation": "The contract returns one pair, not every possible pair."
+    },
+    "technical": {
+      "question": "How do you preserve original indexes?",
+      "answer": "Pair each value with its original index, sort by value, and return the saved indexes of the located pair."
+    },
+    "reflection": "Explain why moving one pointer does not discard a possible solution."
+  }
+}
