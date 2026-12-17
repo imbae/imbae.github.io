@@ -1,0 +1,164 @@
+{
+  "day": 16,
+  "kind": "bfs",
+  "category": "GRAPH",
+  "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\", \", BreadthFirst(new[] { new[] {1,2}, new[] {3}, new[] {3}, new[] {4}, Array.Empty<int>() }, 0)));\n\nstatic int[] BreadthFirst(int[][] graph, int start)\n{\n    if (start < 0 || start >= graph.Length) throw new ArgumentOutOfRangeException();\n    var queue = new Queue<int>();\n    var seen = new bool[graph.Length];\n    var order = new List<int>();\n    seen[start] = true; queue.Enqueue(start);\n    while (queue.Count > 0)\n    {\n        int u = queue.Dequeue(); order.Add(u);\n        foreach (int v in graph[u])\n            if (!seen[v]) { seen[v] = true; queue.Enqueue(v); }\n    }\n    return order.ToArray();\n}",
+  "solution": "static int[] EdgeDistances(int[][] graph, int start)\n{\n    if (start < 0 || start >= graph.Length) throw new ArgumentOutOfRangeException();\n    int[] dist = Enumerable.Repeat(-1, graph.Length).ToArray();\n    var q = new Queue<int>(); dist[start] = 0; q.Enqueue(start);\n    while (q.Count > 0)\n    {\n        int u = q.Dequeue();\n        foreach (int v in graph[u])\n            if (dist[v] == -1) { dist[v] = dist[u] + 1; q.Enqueue(v); }\n    }\n    return dist;\n}",
+  "expected": "0, 1, 2, 3, 4",
+  "presets": [
+    {
+      "ko": "기본 · 시작 정점 0",
+      "en": "Default · start 0",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 0
+    },
+    {
+      "ko": "중간에서 시작 · 2",
+      "en": "Start in the middle · 2",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 2
+    },
+    {
+      "ko": "나가는 간선 없음 · 4",
+      "en": "No outgoing edges · 4",
+      "input": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameter": 4
+    }
+  ],
+  "ko": {
+    "title": "가까운 정점부터 방문하는 BFS",
+    "summary": "큐로 그래프의 탐색 경계를 관리합니다.",
+    "concepts": [
+      "그래프는 정점과 간선으로 관계를 나타냅니다. 오늘은 방향 그래프를 인접 리스트로 저장합니다. BFS는 시작점, 한 간선 떨어진 정점, 두 간선 떨어진 정점 순으로 방문합니다.",
+      "시작점을 큐에 넣고 꺼낸 정점의 아직 방문하지 않은 이웃을 뒤에 넣습니다. 큐에 넣을 때 방문 표시를 해야 여러 경로로 도달하는 정점이 대기열에 중복으로 들어가지 않습니다."
+    ],
+    "invariant": "큐에는 발견했지만 아직 처리하지 않은 정점이 거리 순서대로 들어 있습니다.",
+    "complexity": "인접 리스트에서 시간 O(V+E), 추가 공간 O(V). 가중치 없는 그래프의 최소 간선 수 거리를 구할 수 있습니다.",
+    "pitfall": "BFS 방문 순서는 인접 리스트의 이웃 순서에 따라 달라질 수 있습니다. 가중치가 다르면 최소 간선 수와 최소 비용은 다릅니다.",
+    "labGuide": "화살표 방향과 frontier 큐를 함께 보세요. 시작점 4는 나가는 간선이 없으므로 자신만 방문합니다.",
+    "codeGuide": "아래 예제는 실습의 첫 입력을 실행합니다. 입력 조건과 기저 조건을 먼저 읽고 변수 변화를 따라가세요.",
+    "quizzes": [
+      {
+        "title": "실행 추적",
+        "question": "기본 그래프에서 0의 바로 다음 방문 정점은?",
+        "options": [
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "이웃 1,2를 이 순서로 큐에 넣으므로 1을 먼저 방문합니다."
+      },
+      {
+        "title": "조건과 경계",
+        "question": "방문 표시는 언제 하는 것이 중복 삽입을 막을까요?",
+        "options": [
+          "큐에 넣을 때 / On enqueue",
+          "출력 후 / After output",
+          "탐색 끝 / At the end"
+        ],
+        "answer": 0,
+        "explanation": "처음 발견했을 때 표시해야 다른 경로에서 다시 넣지 않습니다."
+      },
+      {
+        "title": "복잡도와 설계",
+        "question": "이 구현의 비용·적용 조건을 정확히 설명한 것은?",
+        "options": [
+          "인접 리스트에서 시간 O(V+E), 추가 공간 O(V). 가중치 없는 그래프의 최소 간선 수 거리를 구할 수 있습니다.",
+          "입력 크기와 관계없이 항상 한 번만 실행합니다.",
+          "입력 조건과 추가 메모리는 고려하지 않아도 됩니다."
+        ],
+        "answer": 0,
+        "explanation": "연산 횟수와 추가 공간을 구별하세요. 인접 리스트에서 시간 O(V+E), 추가 공간 O(V). 가중치 없는 그래프의 최소 간선 수 거리를 구할 수 있습니다."
+      }
+    ],
+    "challenge": {
+      "title": "가중치 없는 최단 거리",
+      "prompt": "시작점에서 각 정점까지의 최소 간선 수를 반환하세요. 도달 불가는 -1, 시작점 거리는 0입니다.",
+      "hint": "dist[v]가 -1일 때 dist[u]+1을 넣고 큐에 추가합니다.",
+      "explanation": "시간 O(V+E), 공간 O(V). 같은 가중치의 간선에서 BFS 층이 거리가 됩니다."
+    },
+    "technical": {
+      "question": "인접 행렬이면 비용이 어떻게 달라질까?",
+      "answer": "각 정점의 이웃을 찾으려면 V개의 칸을 확인하므로 전체 탐색은 O(V²)입니다. 인접 리스트의 O(V+E)와 저장 방식의 차이를 구별하세요."
+    },
+    "reflection": "큐가 거리 순서를 보장하는 이유와 시작점 4의 결과를 설명하세요."
+  },
+  "en": {
+    "title": "BFS: visit nearer vertices first",
+    "summary": "Manage the graph frontier with a queue.",
+    "concepts": [
+      "A graph models relationships using vertices and edges. Today uses a directed adjacency list. BFS visits the start, vertices one edge away, then those two edges away.",
+      "Enqueue the start, then enqueue unvisited neighbors of each removed vertex. Mark on enqueue to prevent multiple paths from adding the same vertex repeatedly."
+    ],
+    "invariant": "The queue contains discovered but unprocessed vertices in nondecreasing distance order.",
+    "complexity": "With adjacency lists, time O(V+E), auxiliary space O(V). Finds minimum-edge distances in unweighted graphs.",
+    "pitfall": "BFS order depends on neighbor order. With differing weights, fewest edges and minimum cost are different goals.",
+    "labGuide": "Follow arrows and the frontier queue. Starting at vertex 4 visits only itself because it has no outgoing edges.",
+    "codeGuide": "This example runs the first lab input. Read the input contract and base cases before tracing variables.",
+    "quizzes": [
+      {
+        "title": "Trace the execution",
+        "question": "In the default graph, what is visited immediately after 0?",
+        "options": [
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "Neighbors 1 and 2 are enqueued in that order, so 1 is visited next."
+      },
+      {
+        "title": "Contracts and boundaries",
+        "question": "When should you mark a vertex to prevent duplicate enqueueing?",
+        "options": [
+          "큐에 넣을 때 / On enqueue",
+          "출력 후 / After output",
+          "탐색 끝 / At the end"
+        ],
+        "answer": 0,
+        "explanation": "Mark on first discovery so another path does not enqueue it again."
+      },
+      {
+        "title": "Complexity and design",
+        "question": "Which accurately describes this implementation’s cost and constraints?",
+        "options": [
+          "With adjacency lists, time O(V+E), auxiliary space O(V). Finds minimum-edge distances in unweighted graphs.",
+          "It always performs only one operation regardless of input size.",
+          "Input contracts and auxiliary memory do not matter."
+        ],
+        "answer": 0,
+        "explanation": "Separate operation count from auxiliary storage. With adjacency lists, time O(V+E), auxiliary space O(V). Finds minimum-edge distances in unweighted graphs."
+      }
+    ],
+    "challenge": {
+      "title": "Unweighted shortest distances",
+      "prompt": "Return the minimum edge count from start to each vertex. Use -1 for unreachable and 0 for start.",
+      "hint": "If dist[v] is -1, assign dist[u]+1 and enqueue it.",
+      "explanation": "Time O(V+E), space O(V). BFS levels represent distances for equal-weight edges."
+    },
+    "technical": {
+      "question": "How does an adjacency matrix change the cost?",
+      "answer": "Scanning a row costs O(V), leading to O(V²) traversal. Distinguish this from adjacency-list O(V+E)."
+    },
+    "reflection": "Explain why the queue preserves distance order and what happens from start 4."
+  }
+}
