@@ -1,6 +1,6 @@
 import { lesson as l, pair as p, refs as r } from './schema.js';
 export default [
-l({slug:'transports',category:'COMMUNICATION',title:p('시리얼·TCP·UDP 통신','Serial, TCP and UDP'),
+l({slug:'transport-selection',category:'COMMUNICATION',title:p('전송 기술 선택: 스트림·데이터그램·직렬 링크','Choosing transports: streams, datagrams and serial links'),
 intro:p('연결 성공보다 중요한 것은 경계, 유실, 종료의 계약이다.','Define boundaries, loss and shutdown before opening a connection.'),
 concept:p('전송 계층은 바이트를 옮기고 응용 프로토콜은 바이트의 의미를 정한다. 시리얼은 보레이트·패리티·정지 비트를 양쪽에서 맞춰야 한다. TCP는 연결 내 순서와 재전송을 제공하지만 메시지 단위를 보존하지 않는다. UDP는 데이터그램 경계를 제공하지만 도착·중복 방지·순서를 보장하지 않는다. TCP Write 두 번을 Read 두 번으로 받는다는 가정이 가장 흔한 오류다.','Transport moves bytes; an application protocol defines meaning. Serial peers must agree on baud rate, parity and stop bits. TCP provides an ordered stream, not message boundaries. UDP preserves datagram boundaries but does not guarantee delivery or order.'),
 mechanism:p('송신 데이터는 OS 버퍼와 네트워크를 거쳐 수신 버퍼에 들어간다. ReadAsync는 요청한 길이보다 적게 반환할 수 있다. 반환된 길이만 누적한 뒤 헤더의 길이 또는 구분자로 완성된 프레임을 추출한다. TCP에서 0바이트 읽기는 상대의 정상 송신 종료를 뜻한다. 연결 종료는 수신 취소 → 루프 종료 대기 → 소켓 해제 순서로 설계하고, 미완성 프레임을 다음 연결에 넘기지 않는다. UDP의 수신 루프가 느리면 애플리케이션 큐 이전의 커널 버퍼에서도 패킷이 사라질 수 있다.','A read may return fewer bytes than requested. Accumulate only the returned count and extract complete frames. Zero bytes on a TCP read means graceful peer shutdown. Cancel the receiver, await its termination, then dispose resources. UDP packets can be lost in the kernel before reaching your application queue.'),

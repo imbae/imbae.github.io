@@ -5,13 +5,14 @@ import engineering from '../src/_data/engineering.js';
 import projects from '../src/_data/projects.js';
 import { models, simulate } from '../src/assets/js/engineering-models.js';
 
-test('all 40 inventory topics have distinct bilingual lessons and executable examples',()=>{
-  assert.equal(engineering.length,40);
-  assert.equal(new Set(engineering.map(l=>l.slug)).size,40);
+test('all inventory topics have distinct bilingual lessons and executable examples',()=>{
+  assert.equal(engineering.length,43);
+  assert.equal(new Set(engineering.map(l=>l.slug)).size,43);
   for(const lesson of engineering){
     for(const lang of ['ko','en']) for(const key of ['concept','mechanism','tradeoff','applications','diagnosis']) assert.ok(lesson[key][lang].length>40,`${lesson.slug}:${key}:${lang}`);
     assert.ok(lesson.steps.length>=3);
     assert.equal(lesson.caseStudy.length,2);
+    assert.ok(lesson.related.length>=3,`${lesson.slug}: related learning path`);
     for(const lang of ['ko','en']) assert.ok(lesson.caseStudy[1][lang].length>100);
     assert.ok(lesson.code && lesson.expected);
   }

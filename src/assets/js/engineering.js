@@ -25,7 +25,7 @@ if(board){
     }
     document.querySelector('#search-count').textContent=say(`${count}개 기술 표시`,`${count} topics shown`);
     const total=cards.filter(c=>completed.has(c.dataset.topic)).length;
-    document.querySelector('#lab-progress').textContent=say(`${total}/40 학습 완료`,`${total}/40 completed`)+(storageAvailable?'':say(' · 저장소 사용 불가',' · storage unavailable'));
+    document.querySelector('#lab-progress').textContent=say(`${total}/${cards.length} 학습 완료`,`${total}/${cards.length} completed`)+(storageAvailable?'':say(' · 저장소 사용 불가',' · storage unavailable'));
   }
   [search,category,progress].forEach(el=>el.addEventListener('input',filter));filter();
 }

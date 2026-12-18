@@ -7,7 +7,7 @@
 </div></div>
 <div class="container">
   <div class="pf-summary"><div><h2 class="section-label">{{ 'Contact' if en else '연락' }}</h2><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.github }}">GitHub</a></p></div>
-  <div><h2 class="section-label">{{ 'Explore the engineering' if en else '구현 기술을 깊이 이해하기' }}</h2><p><a href="{{ prefix }}/engineering/">{{ '40 topics · Engineering Lab →' if en else '40개 기술 · 기술 연구실 →' }}</a></p><p><a href="{{ prefix }}/projects/">{{ 'All independent projects →' if en else '개인 프로젝트 전체 →' }}</a></p></div></div>
+  <div><h2 class="section-label">{{ 'Explore the engineering' if en else '구현 기술을 깊이 이해하기' }}</h2><p><a href="{{ prefix }}/engineering/">{{ (engineering.length ~ ' learning units · Engineering Lab →') if en else (engineering.length ~ '개 학습 단원 · 기술 연구실 →') }}</a></p><p><a href="{{ prefix }}/projects/">{{ 'All independent projects →' if en else '개인 프로젝트 전체 →' }}</a></p></div></div>
   <section><h2 class="section-label">{{ 'Technology across projects' if en else '프로젝트 기술 스택' }}</h2><div class="pf-skill-list" style="margin-top:var(--space-4)">{% for skill in projectSets.skills %}<span class="tag tag-gray">{{ skill }}</span>{% endfor %}</div></section>
   {% for group in ['work', 'selected'] %}
   <section><h2 class="section-title" style="margin-top:var(--space-12)">{{ ('Professional projects' if en else '업무 프로젝트') if group == 'work' else ('Selected independent projects' if en else '주요 개인 프로젝트') }}</h2>
