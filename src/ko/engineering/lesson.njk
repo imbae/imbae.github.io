@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: engineering
+  size: 1
+  alias: lesson
+  addAllPagesToCollections: true
+permalink: "/engineering/{{ lesson.slug }}/index.html"
+eleventyComputed:
+  title: "{{ lesson.title.ko }}"
+  description: "{{ lesson.intro.ko }}"
+---
+{% include "partials/engineering-lesson.njk" %}

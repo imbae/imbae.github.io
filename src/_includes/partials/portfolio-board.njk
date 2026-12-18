@@ -1,0 +1,19 @@
+{% set en = lang == 'en' %}
+{% set prefix = '/en' if en else '' %}
+<div class="page-head"><div class="container">
+  <p class="page-head__label">EXPERIENCE / SELECTED PROJECTS</p>
+  <h1 class="page-head__title">{{ 'Project portfolio' if en else '프로젝트 포트폴리오' }}</h1>
+  <p class="page-head__intro">{{ site.role[lang] }}. {{ 'Professional work and selected independent projects, together with their engineering decisions.' if en else '업무 경험과 주요 개인 프로젝트를 한곳에 모았습니다. 각 프로젝트의 역할·구현 내용·기술적 선택을 살펴보세요.' }}</p>
+</div></div>
+<div class="container">
+  <div class="pf-summary"><div><h2 class="section-label">{{ 'Contact' if en else '연락' }}</h2><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.github }}">GitHub</a></p></div>
+  <div><h2 class="section-label">{{ 'Explore the engineering' if en else '구현 기술을 깊이 이해하기' }}</h2><p><a href="{{ prefix }}/engineering/">{{ '40 topics · Engineering Lab →' if en else '40개 기술 · 기술 연구실 →' }}</a></p><p><a href="{{ prefix }}/projects/">{{ 'All independent projects →' if en else '개인 프로젝트 전체 →' }}</a></p></div></div>
+  <section><h2 class="section-label">{{ 'Technology across projects' if en else '프로젝트 기술 스택' }}</h2><div class="pf-skill-list" style="margin-top:var(--space-4)">{% for skill in projectSets.skills %}<span class="tag tag-gray">{{ skill }}</span>{% endfor %}</div></section>
+  {% for group in ['work', 'selected'] %}
+  <section><h2 class="section-title" style="margin-top:var(--space-12)">{{ ('Professional projects' if en else '업무 프로젝트') if group == 'work' else ('Selected independent projects' if en else '주요 개인 프로젝트') }}</h2>
+  {% for p in projects %}{% if (group == 'work' and p.type == 'work') or (group == 'selected' and p.type != 'work' and p.featured) %}
+  {% set c = p[lang] %}
+  <article class="pf-project"><h3><a href="{{ prefix }}/{{ 'work' if p.type == 'work' else 'projects' }}/{{ p.slug }}/">{{ c.title }}</a></h3><p class="mono-font">{{ p.period }} · {{ c.role }} · <span class="status status-{{ p.status }}">{{ { active: ('active' if en else '진행'), wip: ('in progress' if en else '작업 중'), archived: ('archived' if en else '보관') }[p.status] }}</span></p><p>{{ c.summary }}</p><div class="project-row__tags">{% for t in p.stack %}<span class="tag tag-gray">{{ t }}</span>{% endfor %}</div><ul>{% for h in c.highlights %}<li>{{ h }}</li>{% endfor %}</ul><a href="{{ prefix }}/{{ 'work' if p.type == 'work' else 'projects' }}/{{ p.slug }}/">{{ 'Read case study →' if en else '상세 내용 →' }}</a></article>
+  {% endif %}{% endfor %}</section>{% endfor %}
+  <p class="text-muted">{{ 'Use your browser print command to save a PDF.' if en else '브라우저 인쇄(Ctrl/⌘ + P)로 PDF로 저장할 수 있습니다.' }}</p>
+</div>

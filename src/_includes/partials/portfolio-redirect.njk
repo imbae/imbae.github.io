@@ -1,0 +1,2 @@
+{% set target = '/en/work/' if lang == 'en' else '/work/' %}
+<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={{ target }}"><link rel="canonical" href="{{ site.url }}{{ target }}"><title>{{ 'Portfolio moved' if lang == 'en' else '포트폴리오 통합 안내' }}</title></head><body><h1>{{ 'Project portfolio' if lang == 'en' else '프로젝트 포트폴리오' }}</h1><p><a href="{{ target }}">{{ 'Continue to the unified portfolio →' if lang == 'en' else '통합된 프로젝트 포트폴리오로 이동 →' }}</a></p></body></html>

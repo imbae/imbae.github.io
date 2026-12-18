@@ -71,7 +71,7 @@
 {
   slug: "my-new-project",          // 영소문자, 하이픈. 파일명과 동일하게.
   type: "personal",                // "work"(업무) | "personal"(개인) | "hobby"
-  featured: false,                 // true면 /portfolio 페이지에도 노출
+  featured: false,                 // 개인 프로젝트는 true면 /work 통합 포트폴리오에도 노출
   period: "2026 —",                // 표시용 문자열. "2024 — 2025", "2026 —" 등
   status: "active",                // "active"(진행) | "wip"(작업중) | "archived"(보관)
   stack: ["Flutter", "Dart"],      // 기술 태그. 빈 배열 [] 가능
@@ -127,13 +127,14 @@ Flutter · Riverpod · ...
 
 - 기간·상태·스택·요약 → `projects.js` 의 해당 항목
 - 상세 설명 문장 → `src/projects/ko/<slug>.md` 본문
-- 포트폴리오에 넣기/빼기 → `projects.js` 의 `featured: true` / `false`
+- 주요 개인 프로젝트를 포트폴리오에 넣기/빼기 → `projects.js` 의 `featured: true` / `false` (업무 프로젝트는 모두 노출)
 
 ### 포트폴리오 페이지의 "기술" 목록
 
-`/portfolio` 의 기술 태그 줄은 프로젝트와 별개로,
-`src/ko/portfolio/index.njk` 와 `src/en/portfolio/index.njk` 파일 위쪽의
-`skills = [...]` 배열에 직접 적혀 있습니다. 거기서 추가/삭제하세요.
+업무와 포트폴리오는 `/work/`의 **프로젝트 포트폴리오**로 통합했습니다.
+기술 태그는 `projects.js`의 `stack`을 모아 자동 생성합니다.
+`/portfolio/`의 기존 링크는 통합 목록으로 이동합니다.
+기술 학습 콘텐츠 편집은 [04. 기술 연구실](04-engineering-lab.md)을 참고하세요.
 
 확인: <http://localhost:8080/work/> , `/projects/` , 개별 상세 페이지
 

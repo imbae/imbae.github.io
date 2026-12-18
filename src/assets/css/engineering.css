@@ -1,0 +1,28 @@
+.engineering [hidden]{display:none!important}
+.engineering p{line-height:1.95;max-width:82ch}
+.engineering .algo-section{scroll-margin-top:100px}
+.engineering h3{margin:28px 0 12px;font-size:1.2rem}
+.engineering ul,.engineering ol{padding-left:1.5rem;line-height:1.9}
+.lab-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:24px 0}
+.lab-filters label{display:grid;gap:8px;font-size:.9rem;color:#d9decd}
+.engineering input:not([type=checkbox]),.engineering select{width:100%;min-width:0;padding:12px;border:1px solid #657052;border-radius:6px;background:#10130e;color:#f5f2ec;font:inherit}
+.engineering select{margin:12px 0}
+.engineering button{border:1px solid #687b49;padding:11px 16px;border-radius:6px;background:#252e1d;color:#eef5df;font:inherit;cursor:pointer}
+.engineering button:hover{border-color:#c8f53e}
+.engineering button:disabled{opacity:.6;cursor:default}
+.engineering :is(a,button,input,select,summary):focus-visible{outline:3px solid #c8f53e;outline-offset:4px}
+.lab-trace li{padding:18px;margin:12px 0;border:1px solid #515b43;border-radius:8px;background:#171b13}
+.lab-trace .is-current{border-left:4px solid #c8f53e;background:#252f19}
+.lab-complete{display:flex;align-items:center;gap:14px;padding:20px;border:1px solid #697d43;border-radius:8px;line-height:1.7}
+.lab-complete input{width:22px;height:22px;accent-color:#c8f53e;flex-shrink:0}
+.lab-note,#save-status{color:#b5bea8;font-size:.9rem}
+.lab-result{overflow:auto;margin-top:20px}
+.lab-result table{border-collapse:collapse;width:100%;font:14px/1.6 var(--font-mono)}
+.lab-result :is(th,td){border:1px solid #515b43;padding:12px;text-align:left;white-space:nowrap}
+.lab-result th{color:#d4ecb2;background:#222c18}
+.lab-result caption{text-align:left;margin-bottom:12px;color:#c8d2bb}
+.lab-pagination{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#quiz-feedback,#model-error{color:#e0efbc}
+#quiz-feedback[data-correct=false],#model-error:not(:empty){color:#ffbe9e}
+@media print{.engineering [data-enhanced],.engineering #numeric-lab{display:none!important}.engineering #trace-steps li,.engineering #trace-fault{display:block!important}.engineering .algo-code{white-space:pre-wrap;overflow:visible}.engineering details{break-inside:avoid}.lab-pagination{display:none}}
+@media(prefers-reduced-motion:reduce){.engineering *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

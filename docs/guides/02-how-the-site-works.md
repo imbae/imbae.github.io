@@ -146,11 +146,11 @@ imbae.github.io/
 │   ├── ko/                  한국어 페이지 → 사이트에서 "/..." 주소
 │   │   ├── index.njk        홈
 │   │   ├── about.md  now.md  uses.md
-│   │   ├── work/index.njk        업무 프로젝트 "목록" 페이지
+│   │   ├── work/index.njk        프로젝트 포트폴리오 통합 목록
 │   │   ├── projects/index.njk    개인 프로젝트 "목록" 페이지
 │   │   ├── notes/index.njk       글 "목록" 페이지
 │   │   ├── bookshelf/index.njk   책장 페이지
-│   │   └── portfolio/index.njk   포트폴리오 페이지
+│   │   └── portfolio/index.njk   기존 주소 → /work/ 이동 페이지
 │   │
 │   ├── en/                  영어 페이지 → "/en/..." 주소 (ko와 같은 구성)
 │   │

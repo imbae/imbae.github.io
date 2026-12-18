@@ -21,11 +21,11 @@ export default {
 
   // 내비게이션 (경로는 한국어 기준, 영어는 /en 접두)
   nav: [
-    { url: "/work/", label: { ko: "업무", en: "Work" } },
+    { url: "/work/", label: { ko: "프로젝트 포트폴리오", en: "Portfolio" } },
     { url: "/projects/", label: { ko: "개인 프로젝트", en: "Projects" } },
     { url: "/notes/", label: { ko: "글", en: "Notes" } },
     { url: "/algorithms/", label: { ko: "알고리즘", en: "Algorithms" } },
-    { url: "/portfolio/", label: { ko: "포트폴리오", en: "Portfolio" } },
+    { url: "/engineering/", label: { ko: "기술 연구실", en: "Engineering Lab" } },
     { url: "/about/", label: { ko: "소개", en: "About" } },
   ],
 

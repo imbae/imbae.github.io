@@ -5,4 +5,5 @@ export default {
   work: projects.filter((p) => p.type === "work"),
   personal: projects.filter((p) => p.type !== "work"),
   featured: projects.filter((p) => p.featured),
+  skills: [...new Set(projects.flatMap((p) => p.stack))].sort(),
 };

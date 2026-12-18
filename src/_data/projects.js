@@ -1,8 +1,8 @@
 // 프로젝트 통합 목록 (업무 + 개인 + 취미).
 //   type:       "work" | "personal" | "hobby"
-//   featured:   /portfolio 에 노출할지 여부 (featured 는 highlights 를 포트폴리오 불릿으로 씀)
+//   featured:   개인 프로젝트를 /work 통합 포트폴리오에도 노출할지 여부 (업무는 모두 노출)
 //   status:     "active" | "wip" | "archived"
-//   highlights: /portfolio 페이지에서만 쓰이는 불릿. 상세 본문(.md)에는 표시되지 않음.
+//   highlights: /work 통합 포트폴리오의 불릿. 상세 본문(.md)에는 표시되지 않음.
 // 언어별 필드는 ko / en 하위에. 상세 본문은 src/projects/{ko,en}/<slug>.md 에.
 //
 // 업무 프로젝트는 사내/방산 프로젝트라 저장소 링크가 없고, 방산 과제(AVTE·군집 GCS·JDAD-GCS)는
